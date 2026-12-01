@@ -48,6 +48,6 @@ Eine gründliche Endreinigung dauert je nach Wohnungsgrösse und Zustand deutlic
 
 Bei einer Endreinigung mit **Abgabegarantie** reinigen wir so gründlich, dass die Wohnung bei der Übergabe akzeptiert wird. Gibt es trotzdem Beanstandungen, kommen wir kostenlos nochmals vorbei. Alle Materialien und Reinigungsmittel bringen wir mit.
 
-<!-- TEAM: Hier eine eigene Erfahrung ergänzen, z.B. was Verwaltungen in Bern besonders oft beanstanden. -->
+**[TEAM: Hier eine eigene Erfahrung ergänzen, z.B. was Verwaltungen in Bern besonders oft beanstanden. – Vor dem Veröffentlichen löschen.]**
 
 Mehr dazu auf unserer Seite [Endreinigung mit Abgabegarantie](/services/reinigung).

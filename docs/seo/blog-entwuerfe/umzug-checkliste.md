@@ -50,6 +50,6 @@ Was Sie nicht mitnehmen, müssen Sie nicht zügeln. Jetzt ist der beste Moment z
 - Innert 14 Tagen bei der neuen Wohngemeinde anmelden (und in der alten abmelden, falls Sie die Gemeinde wechseln)
 - Wohnungsabgabe mit der Verwaltung, Protokoll genau prüfen
 
-<!-- TEAM: Bitte prüfen und ergänzen, z.B. ein Tipp aus unserer Erfahrung beim Möbelabbau oder beim Zügeln in Berner Altbauwohnungen ohne Lift. -->
+**[TEAM: Bitte prüfen und ergänzen, z.B. ein Tipp aus unserer Erfahrung beim Möbelabbau oder beim Zügeln in Berner Altbauwohnungen ohne Lift. – Vor dem Veröffentlichen löschen.]**
 
 Wir helfen Ihnen gerne: [Umzug in Bern mit dem Rosa Brockenhaus](/services/umzug).

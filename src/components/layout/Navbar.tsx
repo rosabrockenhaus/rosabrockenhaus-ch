@@ -34,10 +34,15 @@ function WordmarkLogo({ onDark = false }: { onDark?: boolean }) {
 
 type NavLink = { href: string; label: string; children?: { href: string; label: string }[] }
 
-const navLinks: NavLink[] = [
+// Services come from Keystatic (passed in by the layout), so a renamed service shows up here too.
+const buildNavLinks = (services: readonly { href: string; label: string }[]): NavLink[] => [
   { href: '/', label: 'Home' },
+  {
+    href: '/services',
+    label: 'Services',
+    children: [{ href: '/services', label: 'Alle Services' }, ...services],
+  },
   { href: '/brockenhaus', label: 'Brockenhaus' },
-  { href: '/services', label: 'Services' },
   {
     href: '/verein',
     label: 'Verein',
@@ -50,9 +55,12 @@ const navLinks: NavLink[] = [
   },
 ]
 
-export default function Navbar() {
+export default function Navbar({ services }: { services: readonly { href: string; label: string }[] }) {
+  const navLinks = buildNavLinks(services)
   const [scrolled, setScrolled] = useState(false)
-  const [vereinOpen, setVereinOpen] = useState(false)
+  // Which dropdown is open (its href), if any. Hover opens it; click and keyboard work too, so it
+  // is usable on touch tablets and without a mouse.
+  const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const pathname = usePathname()
 
@@ -62,8 +70,15 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    if (!openMenu) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpenMenu(null)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [openMenu])
+
   const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href)
+    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
 
   // A dropdown is active when any of its pages is (e.g. /blog lights up "Verein").
   const isLinkActive = (link: NavLink) =>
@@ -98,12 +113,17 @@ export default function Navbar() {
                 <div
                   key={link.href}
                   className="relative"
-                  onMouseEnter={() => setVereinOpen(true)}
-                  onMouseLeave={() => setVereinOpen(false)}
+                  onMouseEnter={() => setOpenMenu(link.href)}
+                  onMouseLeave={() => setOpenMenu(null)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) setOpenMenu(null)
+                  }}
                 >
                   <button
+                    type="button"
                     aria-haspopup="true"
-                    aria-expanded={vereinOpen}
+                    aria-expanded={openMenu === link.href}
+                    onClick={() => setOpenMenu(openMenu === link.href ? null : link.href)}
                     className={cn(
                       'flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors min-h-[44px]',
                       isLinkActive(link)
@@ -114,23 +134,28 @@ export default function Navbar() {
                     {link.label}
                     <ChevronDown
                       size={14}
-                      className={cn('transition-transform duration-200', vereinOpen && 'rotate-180')}
+                      className={cn('transition-transform duration-200', openMenu === link.href && 'rotate-180')}
                     />
                   </button>
                   <AnimatePresence>
-                    {vereinOpen && (
+                    {openMenu === link.href && (
                       <motion.div
                         initial={{ opacity: 0, y: 6, scale: 0.97 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 6, scale: 0.97 }}
                         transition={{ duration: 0.14, ease: [0.0, 0.0, 0.2, 1.0] }}
-                        className="absolute top-full left-0 mt-1 w-48 bg-white border border-rosa-100 rounded-xl shadow-xl overflow-hidden"
+                        className="absolute top-full left-0 mt-1 w-52 bg-white border border-rosa-100 rounded-xl shadow-xl overflow-hidden"
                       >
                         {link.children.map((child) => (
                           <Link
                             key={child.href}
                             href={child.href}
-                            className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-rosa-50 hover:text-rosa-700 transition-colors min-h-[44px] flex items-center"
+                            onClick={() => setOpenMenu(null)}
+                            aria-current={pathname === child.href ? 'page' : undefined}
+                            className={cn(
+                              'block px-4 py-2.5 text-sm hover:bg-rosa-50 hover:text-rosa-700 transition-colors min-h-[44px] flex items-center',
+                              pathname === child.href ? 'text-rosa-700 bg-rosa-50/60 font-medium' : 'text-gray-700'
+                            )}
                           >
                             {child.label}
                           </Link>
@@ -172,7 +197,7 @@ export default function Navbar() {
               Kontakt
             </Link>
             <Link
-              href="/services"
+              href="/services#anfrage"
               className="hidden sm:inline-flex items-center bg-rosa-600 hover:bg-rosa-800 text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 hover:shadow-md min-h-[44px]"
             >
               Offerte anfragen
@@ -202,7 +227,11 @@ export default function Navbar() {
                             key={child.href}
                             href={child.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block px-5 py-2.5 text-sm text-gray-600 hover:text-rosa-600 hover:bg-rosa-50 rounded-lg transition-colors min-h-[44px] flex items-center"
+                            aria-current={pathname === child.href ? 'page' : undefined}
+                            className={cn(
+                              'block px-5 py-2.5 text-sm hover:text-rosa-600 hover:bg-rosa-50 rounded-lg transition-colors min-h-[44px] flex items-center',
+                              pathname === child.href ? 'text-rosa-600 bg-rosa-50 font-medium' : 'text-gray-600'
+                            )}
                           >
                             {child.label}
                           </Link>
@@ -233,7 +262,7 @@ export default function Navbar() {
                       Kontakt
                     </Link>
                     <Link
-                      href="/services"
+                      href="/services#anfrage"
                       onClick={() => setMobileOpen(false)}
                       className="w-full flex items-center justify-center bg-rosa-600 hover:bg-rosa-800 text-white rounded-full py-3 text-sm font-medium transition-colors min-h-[48px]"
                     >

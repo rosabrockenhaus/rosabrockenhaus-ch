@@ -3,7 +3,7 @@ import Footer from '@/components/layout/Footer'
 import AnnouncementBanner from '@/components/home/AnnouncementBanner'
 import { BannerProvider } from '@/contexts/BannerContext'
 import { getBanner, getContact, getServices, getShopHours } from '@/lib/content'
-import { JsonLd, organizationJsonLd } from '@/lib/seo'
+import { JsonLd, organizationJsonLd, servicePath } from '@/lib/seo'
 import { getAllBlogPosts, todayInBern } from '@/lib/blog'
 
 // Pages are static, but the banner schedule and "Aktuell" blog posts depend on today's date.
@@ -47,7 +47,7 @@ export default async function SiteLayout({
           href={postHref}
         />
       )}
-      <Navbar />
+      <Navbar services={services.map((s) => ({ href: servicePath(s.id), label: s.title }))} />
       <main className="flex-1">{children}</main>
       <Footer />
     </BannerProvider>

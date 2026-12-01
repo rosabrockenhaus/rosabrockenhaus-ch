@@ -67,6 +67,8 @@ Rhythmus: **1–2 Beiträge pro Monat**, regelmässig, statt vieles auf einmal.
 
 ### Drei Entwürfe sind bereit zur Prüfung
 
+In jedem Entwurf steht ein fett markierter Hinweis **[TEAM: …]**. Dort bitte eigene Erfahrung ergänzen und den Hinweis danach löschen.
+
 Im Ordner `docs/seo/blog-entwuerfe/`:
 
 - **Endreinigung in Bern: Checkliste für die Wohnungsabgabe** → Reinigung

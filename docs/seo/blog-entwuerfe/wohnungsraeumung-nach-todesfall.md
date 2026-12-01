@@ -42,7 +42,7 @@ Eine Räumung ist körperlich anstrengend und für Angehörige oft belastend. Be
 - trennen wir Wertstoffe und entsorgen den Rest fachgerecht;
 - kann die Wohnung auf Wunsch anschliessend mit Abgabegarantie gereinigt werden.
 
-<!-- TEAM: Bitte prüfen (Besichtigung? Endreinigung im Anschluss?) und eine Erfahrung aus der Praxis ergänzen, z.B. wie wir mit Erinnerungsstücken umgehen, die wir beim Räumen finden. -->
+**[TEAM: Bitte prüfen (Besichtigung? Endreinigung im Anschluss?) und eine Erfahrung aus der Praxis ergänzen, z.B. wie wir mit Erinnerungsstücken umgehen, die wir beim Räumen finden. – Vor dem Veröffentlichen löschen.]**
 
 Mehr dazu auf unserer Seite [Wohnungsräumung in Bern](/services/raeumung).
 
