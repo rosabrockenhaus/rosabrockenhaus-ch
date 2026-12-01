@@ -479,6 +479,11 @@ export default config({
             pattern: { regex: /^https:\/\/\S+output=embed\S*$/, message: 'Der Link muss mit https:// beginnen und "output=embed" enthalten.' },
           },
         }),
+        googleReviewUrl: optionalText('Google-Bewertungslink', {
+          description:
+            "Link zum Formular «Rezension schreiben» aus dem Google Unternehmensprofil (business.google.com → «Mehr Rezensionen erhalten» → Link kopieren, z.B. https://g.page/r/…/review). Zeigt auf der Kontaktseite und im Footer einen Button «Auf Google bewerten». Leer = kein Button.",
+          max: 200,
+        }),
         instagramUrl: httpsUrl('Instagram-Link', 'Vollständiger Link zum Profil, z.B. https://www.instagram.com/…'),
         facebookUrl: httpsUrl('Facebook-Link', 'Vollständiger Link zur Seite, z.B. https://www.facebook.com/…'),
         footerTagline: requiredText('Footer: Kurzbeschreibung', { multiline: true, max: 160 }),

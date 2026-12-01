@@ -8,6 +8,16 @@ import type { Contact, Service, ShopHours } from '@/lib/content'
 export const SITE_URL = 'https://www.rosabrockenhaus.ch'
 export const SITE_NAME = 'Rosa Brockenhaus Bern'
 
+// The Google Business Profile (same place as the Maps link in Keystatic). Naming it in `sameAs`
+// tells Google and AI assistants that this website and that profile, with its reviews, are one
+// business. These ids never change, so they live here rather than in the CMS.
+const GOOGLE_KNOWLEDGE_GRAPH_URL = 'https://www.google.com/search?kgmid=/g/11c1l72dtn'
+const GOOGLE_MAPS_URL = 'https://maps.google.com/?cid=18113295358235775365'
+const GEO = { '@type': 'GeoCoordinates', latitude: 46.9647374, longitude: 7.4571713 }
+
+/** A link only counts when the editor entered a full https:// URL. */
+export const isHttpsUrl = (url: string | undefined): url is string => Boolean(url && /^https:\/\/\S+$/.test(url))
+
 /** Stable id of the organisation node, so every page's JSON-LD points at the same business. */
 export const ORG_ID = `${SITE_URL}/#organization`
 
@@ -80,10 +90,11 @@ export function organizationJsonLd(contact: Contact, hours: ShopHours, services:
     telephone: contact.phone.replace(/\s/g, ''),
     email: contact.email,
     address: postalAddress(contact),
-    hasMap: contact.mapsUrl,
+    geo: GEO,
+    hasMap: GOOGLE_MAPS_URL,
     areaServed: serviceArea(contact),
     openingHoursSpecification: openingHoursSpecification(hours),
-    sameAs: [contact.instagramUrl, contact.facebookUrl],
+    sameAs: [GOOGLE_KNOWLEDGE_GRAPH_URL, GOOGLE_MAPS_URL, contact.instagramUrl, contact.facebookUrl],
     foundingDate: '2010',
     knowsLanguage: 'de',
     hasOfferCatalog: {

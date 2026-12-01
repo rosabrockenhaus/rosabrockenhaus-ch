@@ -1,8 +1,9 @@
 import Link from 'next/link'
-import { MapPin, Phone, Mail, Clock, Heart } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, Heart, Star } from 'lucide-react'
 import { StampLogo } from '@/components/ui/Logo'
 import { getShopHours, getContact, getServices } from '@/lib/content'
 import { telHref } from '@/lib/utils'
+import { isHttpsUrl } from '@/lib/seo'
 import { InstagramIcon, FacebookIcon } from '@/components/ui/SocialIcons'
 
 const navLinks = [
@@ -92,6 +93,17 @@ export default async function Footer() {
                   <FacebookIcon />
                 </a>
               </div>
+              {isHttpsUrl(contact.googleReviewUrl) && (
+                <a
+                  href={contact.googleReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors min-h-[44px]"
+                >
+                  <Star size={14} className="text-rosa-400" />
+                  Auf Google bewerten
+                </a>
+              )}
             </div>
 
             {/* Navigation */}

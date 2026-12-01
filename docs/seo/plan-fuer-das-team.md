@@ -36,12 +36,15 @@ Die Einleitungen und Abläufe sind **Entwürfe**. Sie stützen sich auf das, was
 
 Google und KI-Assistenten vertrauen bei lokalen Firmen vor allem **Bewertungen und Verzeichnissen**.
 
-- [ ] **Google Unternehmensprofil** (business.google.com) prüfen oder übernehmen:
-  - Hauptkategorie z.B. *Umzugsunternehmen*, weitere: *Entrümpelungsdienst*, *Reinigungsdienst*, *Secondhand-Laden*, *Gemeinnützige Organisation*
-  - Jeden Service mit kurzer Beschreibung eintragen, Link auf die jeweilige Service-Seite
-  - Vorher/Nachher-Fotos hochladen, regelmässig neue Fotos
-  - Öffnungszeiten identisch zur Website
-- [ ] **Bewertungen sammeln.** Nach jedem Umzug/jeder Räumung/Reinigung den Link zur Google-Bewertung schicken (per SMS oder E-Mail). Auf jede Bewertung antworten. Das ist der wichtigste Einzelfaktor.
+Das **Google Unternehmensprofil** existiert bereits. Die Website ist jetzt technisch mit ihm verknüpft: Google und KI-Assistenten erkennen, dass Website, Profil und Bewertungen zum selben Verein gehören.
+
+- [ ] **Google Unternehmensprofil** (business.google.com) vervollständigen:
+  - Hauptkategorie prüfen: Da die Services das Hauptgeschäft sind, sollte sie eher z.B. *Umzugsunternehmen* oder *Entrümpelungsdienst* sein als *Secondhand-Laden*. Weitere Kategorien: *Reinigungsdienst*, *Secondhand-Laden*, *Gemeinnützige Organisation*.
+  - Unter «Dienstleistungen» jeden Service mit kurzer Beschreibung eintragen. Als Website-Link die jeweilige Service-Seite angeben (z.B. rosabrockenhaus.ch/services/raeumung).
+  - Vorher/Nachher-Fotos hochladen, regelmässig neue Fotos.
+  - Öffnungszeiten identisch zur Website. Den Hinweis ergänzen, dass Services auch ausserhalb der Öffnungszeiten möglich sind.
+- [ ] **Bewertungslink in Keystatic eintragen.** Im Google-Profil auf «Mehr Rezensionen erhalten» klicken und den Link kopieren. In Keystatic einfügen: *Kontaktdaten → Google-Bewertungslink*. Danach erscheint auf der Kontaktseite und im Footer ein Button «Auf Google bewerten».
+- [ ] **Bewertungen sammeln.** Nach jedem Umzug, jeder Räumung oder Reinigung den gleichen Link per SMS oder E-Mail schicken. Auf jede Bewertung antworten. Das ist der wichtigste Einzelfaktor.
 - [ ] **Bing Places** (bingplaces.com): Profil aus Google importieren. ChatGPT nutzt für die Suche unter anderem Bing.
 - [ ] **Apple Maps / Business Connect**: für Siri und Apple-Geräte.
 - [ ] **local.ch und search.ch**: Eintrag prüfen.
