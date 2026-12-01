@@ -16,6 +16,8 @@ type PostBase = {
   content: string
   category: string
   readingTime: number
+  /** Id of the related service ('' = none), set under "Passender Service" in Keystatic */
+  service: string
 }
 
 export type RatgeberPost = PostBase & { kind: 'ratgeber'; order: number }
@@ -57,6 +59,7 @@ function parsePost(file: string, today: string): BlogPost {
     content: content.trim(),
     category: String(data.category ?? ''),
     readingTime: Number(data.readingTime ?? 1),
+    service: String(data.service ?? ''),
   }
   const kind = data.kind as { discriminant?: string; value?: Record<string, unknown> } | undefined
 

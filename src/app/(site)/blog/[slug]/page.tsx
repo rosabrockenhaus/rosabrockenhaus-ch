@@ -3,8 +3,10 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import React from 'react'
 import Markdoc, { type Config } from '@markdoc/markdoc'
-import { Clock, ArrowLeft, CalendarDays, Info } from 'lucide-react'
-import { getAllBlogSlugs, getBlogPost, type AktuellPost } from '@/lib/blog'
+import { Clock, ArrowLeft, ArrowRight, CalendarDays, Info } from 'lucide-react'
+import { getAllBlogSlugs, getBlogPost, type AktuellPost, type BlogPost } from '@/lib/blog'
+import { getServices } from '@/lib/content'
+import { JsonLd, ORG_ID, absoluteUrl, breadcrumbJsonLd, servicePath } from '@/lib/seo'
 
 // Post bodies are Markdoc (what Keystatic's editor writes). Links are what matter most for SEO:
 // internal ones go through next/link, external ones open in a new tab.
@@ -67,6 +69,32 @@ function eventJsonLd(post: AktuellPost) {
   }
 }
 
+// schema.org BlogPosting for guide articles; `about` ties a guide to the service it explains.
+function articleJsonLd(post: BlogPost, serviceTitle?: string) {
+  const url = absoluteUrl(`/blog/${post.slug}`)
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.excerpt,
+      url,
+      mainEntityOfPage: url,
+      inLanguage: 'de-CH',
+      articleSection: post.category,
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      ...(serviceTitle && {
+        about: { '@type': 'Service', name: serviceTitle, url: absoluteUrl(servicePath(post.service)) },
+      }),
+    },
+    breadcrumbJsonLd([
+      { name: 'Blog', path: '/blog' },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ]),
+  ]
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getBlogPost(slug)
@@ -74,6 +102,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
     // An offer that is over should not show up in Google any more; the page stays for old links.
     ...(post.kind === 'aktuell' && post.expired && { robots: { index: false, follow: true } }),
   }
@@ -88,9 +117,11 @@ export default async function BlogPostPage({ params }: Props) {
 
   const isAktuell = post.kind === 'aktuell'
   const isOver = isAktuell && post.expired
+  const service = post.service ? (await getServices()).find((s) => s.id === post.service) : undefined
 
   return (
     <>
+      {!isAktuell && <JsonLd data={articleJsonLd(post, service?.title)} />}
       {isAktuell && !isOver && (
         <script
           type="application/ld+json"
@@ -143,6 +174,29 @@ export default async function BlogPostPage({ params }: Props) {
           <article className={articleClass}>
             {Markdoc.renderers.react(content, React, { components: { BlogLink } })}
           </article>
+
+          {service && (
+            <aside className="mt-12 p-6 sm:p-8 rounded-2xl bg-rosa-50 border border-rosa-100">
+              <p className="text-rosa-600 text-sm font-medium uppercase tracking-wider mb-2">Unser Service</p>
+              <p className="font-display text-2xl text-gray-900 mb-2">{service.title}</p>
+              <p className="text-gray-600 mb-5">{service.subtitle}</p>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href={`${servicePath(service.id)}#anfrage`}
+                  className="inline-flex items-center bg-rosa-600 hover:bg-rosa-800 text-white rounded-full px-6 py-2.5 text-sm font-medium transition-colors"
+                >
+                  Kostenlose Offerte anfragen
+                </Link>
+                <Link
+                  href={servicePath(service.id)}
+                  className="inline-flex items-center gap-2 text-rosa-700 text-sm font-medium hover:gap-3 transition-all px-2"
+                >
+                  Mehr zu {service.title}
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            </aside>
+          )}
 
           <div className="mt-12 pt-8 border-t border-gray-100 flex items-center justify-between">
             <Link

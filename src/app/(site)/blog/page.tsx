@@ -4,9 +4,10 @@ import { Clock, CalendarDays } from 'lucide-react'
 import { getAllBlogPosts } from '@/lib/blog'
 
 export const metadata: Metadata = {
-  title: 'Blog',
+  title: 'Blog – Ratgeber zu Umzug, Räumung, Reinigung & Secondhand',
   description:
-    'Tipps und Wissenswertes rund um Secondhand, Nachhaltigkeit und das Rosa Brockenhaus in Bern.',
+    'Tipps und Checklisten zu Umzug, Wohnungsräumung, Endreinigung und Entsorgung in Bern – dazu Aktuelles aus dem Rosa Brockenhaus.',
+  alternates: { canonical: '/blog' },
 }
 
 const categoryColors: Record<string, string> = {
@@ -14,6 +15,9 @@ const categoryColors: Record<string, string> = {
   Nachhaltigkeit: 'bg-green-50 text-green-700',
   Verein: 'bg-rosa-50 text-rosa-700',
   Werkstätte: 'bg-amber-50 text-amber-700',
+  'Umzug & Räumung': 'bg-rosa-100 text-rosa-800',
+  Reinigung: 'bg-sky-50 text-sky-700',
+  Entsorgung: 'bg-emerald-50 text-emerald-700',
 }
 
 const categoryEmoji: Record<string, string> = {
@@ -21,6 +25,9 @@ const categoryEmoji: Record<string, string> = {
   Nachhaltigkeit: '🌱',
   Verein: '🤝',
   Werkstätte: '🧵',
+  'Umzug & Räumung': '🚚',
+  Reinigung: '✨',
+  Entsorgung: '♻️',
 }
 
 export default function BlogPage() {
@@ -36,8 +43,8 @@ export default function BlogPage() {
           </p>
           <h1 className="text-gray-900 mb-4">Rund ums Brockenhaus</h1>
           <p className="text-gray-600 max-w-lg">
-            Aktionen, Anlässe und Wissenswertes rund um Secondhand, Nachhaltigkeit und das Rosa
-            Brockenhaus in Bern.
+            Ratgeber zu Umzug, Räumung, Reinigung und Entsorgung in Bern – dazu Aktionen, Anlässe
+            und Wissenswertes rund um Secondhand und das Rosa Brockenhaus.
           </p>
         </div>
       </section>

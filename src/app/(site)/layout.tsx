@@ -2,7 +2,8 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import AnnouncementBanner from '@/components/home/AnnouncementBanner'
 import { BannerProvider } from '@/contexts/BannerContext'
-import { getBanner } from '@/lib/content'
+import { getBanner, getContact, getServices, getShopHours } from '@/lib/content'
+import { JsonLd, organizationJsonLd } from '@/lib/seo'
 import { getAllBlogPosts, todayInBern } from '@/lib/blog'
 
 // Pages are static, but the banner schedule and "Aktuell" blog posts depend on today's date.
@@ -14,7 +15,7 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const banner = await getBanner()
+  const [banner, contact, hours, services] = await Promise.all([getBanner(), getContact(), getShopHours(), getServices()])
   const today = todayInBern()
   // Without an explicit end, a dated discount ends with its day.
   const lastDay = banner.endDate || banner.discountDate
@@ -36,6 +37,8 @@ export default async function SiteLayout({
 
   return (
     <BannerProvider initialVisible={showBanner}>
+      {/* Who, what, where: on every page for search engines and AI assistants */}
+      <JsonLd data={organizationJsonLd(contact, hours, services)} />
       {showBanner && (
         <AnnouncementBanner
           discount={banner.discount ? `${banner.discount}%` : ''}
