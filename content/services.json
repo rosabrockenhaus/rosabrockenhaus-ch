@@ -4,6 +4,23 @@
       "id": "umzug",
       "title": "Umzug",
       "subtitle": "Schnell · Zuverlässig · Sorgfältig ",
+      "seoTitle": "Umzug in Bern – sorgfältig und fair",
+      "metaDescription": "Umzug in Bern mit dem Rosa Brockenhaus: kostenlose Besichtigung und Offerte, eigenes Fahrzeug, Möbelmontage, haftpflichtversichert. Gemeinnützig.",
+      "intro": "Ob Studio oder Familienwohnung: Wir zügeln Ihren Haushalt in Bern sorgfältig und zuverlässig – mit eigenem Fahrzeug und einem eingespielten Team. Wir bauen Ihre Möbel ab, transportieren sie und bauen sie am neuen Ort wieder auf. Wir sind haftpflichtversichert.\n\nWas nicht mit in die neue Wohnung soll, nehmen wir auf Wunsch gleich mit: Brauchbares bekommt in unserem Brockenhaus ein zweites Leben, der Rest wird fachgerecht entsorgt. Als gemeinnütziger Verein beschäftigen wir Menschen in der beruflichen Wiedereingliederung – Ihr Umzug hilft also doppelt.",
+      "steps": [
+        {
+          "title": "Anfrage",
+          "text": "Per Formular, Telefon oder E-Mail – am besten mindestens 3 Wochen vor dem Umzugstermin."
+        },
+        {
+          "title": "Kostenlose Besichtigung",
+          "text": "Wir schauen uns Ihre Wohnung an und erstellen Ihnen eine kostenlose Offerte."
+        },
+        {
+          "title": "Umzugstag",
+          "text": "Wir bauen Möbel ab, transportieren alles mit unserem eigenen Fahrzeug und bauen am neuen Ort wieder auf."
+        }
+      ],
       "icon": "Truck",
       "features": [
         "Kostenlose Besichtigung und Offerte",
@@ -26,6 +43,27 @@
       "id": "raeumung",
       "title": "Räumung",
       "subtitle": "win-win Situation, wieder verwenden",
+      "seoTitle": "Wohnungsräumung in Bern",
+      "metaDescription": "Wohnungsräumung, Hausräumung und Nachlass in Bern: diskret und respektvoll. Brauchbares geht ins Brockenhaus, der Rest wird fachgerecht entsorgt.",
+      "intro": "Eine Wohnungsauflösung, ein Nachlass oder ein Haus, das geräumt werden muss: Wir übernehmen Räumungen in Bern – diskret, respektvoll und kein Fall ist uns zu gross.\n\nBei uns ist eine Räumung eine Win-win-Situation: Was noch brauchbar ist, übernehmen wir direkt für unser Brockenhaus. Wertstoffe trennen wir sortenrein, und was nicht mehr verwendbar ist, entsorgen wir fachgerecht und umweltbewusst. So landet so wenig wie möglich im Abfall.",
+      "steps": [
+        {
+          "title": "Anfrage",
+          "text": "Schildern Sie uns per Formular, Telefon oder E-Mail, was geräumt werden soll."
+        },
+        {
+          "title": "Besichtigung und Offerte",
+          "text": "Wir schauen uns das Objekt an und erstellen eine Offerte. Die Dauer hängt von Grösse und Zustand ab."
+        },
+        {
+          "title": "Räumung",
+          "text": "Wir räumen alles aus. Brauchbares geht in unser Brockenhaus, Wertstoffe werden getrennt, der Rest fachgerecht entsorgt."
+        },
+        {
+          "title": "Auf Wunsch: Endreinigung",
+          "text": "Danach reinigen wir die Wohnung auf Wunsch – mit Abgabegarantie."
+        }
+      ],
       "icon": "Home",
       "features": [
         "Wohnungsauflösungen und Nachlässe",
@@ -73,6 +111,27 @@
       "id": "reinigung",
       "title": "Reinigung",
       "subtitle": "Blitzsauber – mit Abgabegarantie",
+      "seoTitle": "Endreinigung in Bern mit Abgabegarantie",
+      "metaDescription": "Endreinigung Ihrer Wohnung in Bern mit Abgabegarantie: Küche, Bad inkl. Kalk, Fenster und Rahmen. Material inklusive. Bei Beanstandung kommen wir gratis nach.",
+      "intro": "Bei der Wohnungsabgabe zählt jedes Detail. Wir übernehmen die Endreinigung Ihrer Wohnung in Bern: Küche und Bad inklusive Kalkentfernung, Fenster und Rahmen. Alle Materialien und Reinigungsmittel bringen wir mit – Sie müssen nichts vorbereiten.\n\nMit unserer Abgabegarantie sind Sie auf der sicheren Seite: Wir reinigen so gründlich, dass die Wohnung bei der Übergabe an die Verwaltung akzeptiert wird. Gibt es trotzdem Beanstandungen, kommen wir kostenlos nochmals vorbei.",
+      "steps": [
+        {
+          "title": "Anfrage",
+          "text": "Nennen Sie uns Wohnungsgrösse und Abgabetermin – per Formular, Telefon oder E-Mail."
+        },
+        {
+          "title": "Offerte und Termin",
+          "text": "Wir erstellen eine Offerte und vereinbaren einen Termin, der zu Ihrer Wohnungsabgabe passt."
+        },
+        {
+          "title": "Reinigung",
+          "text": "Wir reinigen gründlich, mit eigenem Material und eigenen Reinigungsmitteln."
+        },
+        {
+          "title": "Abgabe mit Garantie",
+          "text": "Gibt es bei der Übergabe Beanstandungen, kommen wir kostenlos nochmals vorbei."
+        }
+      ],
       "icon": "Sparkles",
       "features": [
         "Endreinigung mit Abgabegarantie",
@@ -144,6 +203,10 @@
       "id": "entsorgung",
       "title": "Entsorgung",
       "subtitle": "Umweltbewusst entsorgen – für eine saubere Zukunft",
+      "seoTitle": "Entsorgung in Bern – Sperrgut und Altgeräte",
+      "metaDescription": "Sperrgut, Elektroschrott und Altgeräte in Bern umweltbewusst entsorgen: nach Materialien getrennt, auch kleine Mengen, Entsorgungsnachweis auf Anfrage.",
+      "intro": "Sperrgut, alte Elektrogeräte oder ausgediente Möbel: Wir entsorgen umweltbewusst und trennen nach Materialien. Auch kleinere Mengen nehmen wir gerne an, und auf Anfrage erhalten Sie einen Entsorgungsnachweis.\n\nBevor etwas entsorgt wird, schauen wir genau hin: Was noch brauchbar ist, bekommt in unserem Brockenhaus ein zweites Leben.",
+      "steps": [],
       "icon": "Recycle",
       "features": [
         "Sperrgut, Elektroschrott und Altgeräte",
@@ -165,6 +228,10 @@
       "id": "abholung",
       "title": "Abholung",
       "subtitle": "Wir kommen zu Ihnen — unkompliziert und flexibel",
+      "seoTitle": "Abholung von Möbeln und Gegenständen in Bern",
+      "metaDescription": "Wir holen gut erhaltene Möbel, Kleider, Geschirr, Elektrogeräte und Velos bei Ihnen in Bern ab – kostenlos bei wieder verkaufbarer Ware.",
+      "intro": "Sie haben gut erhaltene Möbel, Kleider, Geschirr, Bücher, Elektrogeräte oder ein Velo, die Sie nicht mehr brauchen? Wir holen sie bei Ihnen zu Hause ab – für wieder verkaufbare Ware kostenlos.\n\nWas wir abholen, wird in unserem Brockenhaus weiterverkauft. Damit finanzieren wir Arbeitsplätze für Menschen in der beruflichen Wiedereingliederung.",
+      "steps": [],
       "icon": "PackageCheck",
       "features": [
         "Möbel, Kleider, Elektro, Geschirr, Fahrräder & mehr",

@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
-import { MapPin, Phone, Mail, Clock, Check, Loader2 } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, Check, Loader2, Star } from 'lucide-react'
 import { InstagramIcon, FacebookIcon } from '@/components/ui/SocialIcons'
 import type { Contact, ShopHours } from '@/lib/content'
 import { telHref } from '@/lib/utils'
@@ -266,6 +266,25 @@ export default function KontaktPageClient({
                   </a>
                 </div>
               </div>
+
+              {/* Google review: only when the editors entered the link from the Google profile */}
+              {/^https:\/\/\S+$/.test(contact.googleReviewUrl) && (
+                <div className="bg-white border border-rosa-100 rounded-2xl p-6">
+                  <h3 className="text-gray-900 text-sm font-medium mb-1">Zufrieden mit uns?</h3>
+                  <p className="text-xs text-gray-500 mb-4">
+                    Eine Bewertung auf Google hilft anderen, uns zu finden – und unterstützt unsere Arbeit.
+                  </p>
+                  <a
+                    href={contact.googleReviewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-full bg-rosa-600 hover:bg-rosa-800 text-white px-5 py-3 text-sm font-medium transition-colors min-h-[44px]"
+                  >
+                    <Star size={15} />
+                    Auf Google bewerten
+                  </a>
+                </div>
+              )}
 
               {/* Map embed */}
               <div className="rounded-2xl overflow-hidden border border-rosa-100">

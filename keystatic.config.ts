@@ -31,7 +31,12 @@ export const isGithubStorageConfigured = Boolean(process.env.NEXT_PUBLIC_KEYSTAT
 /** Pages of the site an internal button/link may point to. Add a page here when a new route is created. */
 const SITE_PAGES = [
   { label: 'Startseite', value: '/' },
-  { label: 'Services', value: '/services' },
+  { label: 'Services (Übersicht)', value: '/services' },
+  { label: 'Service – Umzug', value: '/services/umzug' },
+  { label: 'Service – Räumung', value: '/services/raeumung' },
+  { label: 'Service – Reinigung', value: '/services/reinigung' },
+  { label: 'Service – Entsorgung', value: '/services/entsorgung' },
+  { label: 'Service – Abholung', value: '/services/abholung' },
   { label: 'Brockenhaus (Sortiment)', value: '/brockenhaus' },
   { label: 'Aktuelles (Blog)', value: '/blog' },
   { label: 'Verein – Über uns', value: '/verein' },
@@ -167,8 +172,26 @@ export default config({
             { label: 'Nachhaltigkeit', value: 'Nachhaltigkeit' },
             { label: 'Verein', value: 'Verein' },
             { label: 'Werkstätte', value: 'Werkstätte' },
+            { label: 'Umzug & Räumung', value: 'Umzug & Räumung' },
+            { label: 'Reinigung', value: 'Reinigung' },
+            { label: 'Entsorgung', value: 'Entsorgung' },
           ],
           defaultValue: 'Brockenhaus',
+        }),
+        // Links the article to a service page (box at the end + "about" for search engines), so
+        // guide articles bring readers, Google and AI assistants to the services.
+        service: fields.select({
+          label: 'Passender Service (optional)',
+          description: 'Zeigt am Ende des Beitrags einen Kasten «Offerte anfragen» zu diesem Service.',
+          options: [
+            { label: '– keiner –', value: '' },
+            { label: 'Umzug', value: 'umzug' },
+            { label: 'Räumung', value: 'raeumung' },
+            { label: 'Reinigung', value: 'reinigung' },
+            { label: 'Entsorgung', value: 'entsorgung' },
+            { label: 'Abholung', value: 'abholung' },
+          ],
+          defaultValue: '',
         }),
         readingTime: fields.integer({
           label: 'Lesezeit (Minuten)',
@@ -456,9 +479,19 @@ export default config({
             pattern: { regex: /^https:\/\/\S+output=embed\S*$/, message: 'Der Link muss mit https:// beginnen und "output=embed" enthalten.' },
           },
         }),
+        googleReviewUrl: optionalText('Google-Bewertungslink', {
+          description:
+            "Link zum Formular «Rezension schreiben» aus dem Google Unternehmensprofil (business.google.com → «Mehr Rezensionen erhalten» → Link kopieren, z.B. https://g.page/r/…/review). Zeigt auf der Kontaktseite und im Footer einen Button «Auf Google bewerten». Leer = kein Button.",
+          max: 200,
+        }),
         instagramUrl: httpsUrl('Instagram-Link', 'Vollständiger Link zum Profil, z.B. https://www.instagram.com/…'),
         facebookUrl: httpsUrl('Facebook-Link', 'Vollständiger Link zur Seite, z.B. https://www.facebook.com/…'),
         footerTagline: requiredText('Footer: Kurzbeschreibung', { multiline: true, max: 160 }),
+        serviceArea: optionalText('Einsatzgebiet der Services', {
+          description:
+            "Wo wir Umzüge, Räumungen usw. machen, z.B. 'Stadt Bern und Agglomeration (Köniz, Ostermundigen, Muri …)'. Wird Google und KI-Assistenten mitgeteilt. Leer = «Bern».",
+          max: 160,
+        }),
         serviceNote: optionalText('Hinweis unter den Öffnungszeiten', {
           description: 'z.B. dass Services auch ausserhalb der Öffnungszeiten möglich sind. Optional.',
           multiline: true,
@@ -546,7 +579,7 @@ export default config({
             // is a fixed dropdown rather than free text. A new service type needs a developer.
             id: fields.select({
               label: 'Service-Typ',
-              description: 'Bestimmt Icon-Vorschlag und Link-Adresse (#umzug usw.) dieses Services. Jeden Typ nur einmal verwenden.',
+              description: 'Bestimmt die Adresse der Service-Seite (/services/umzug usw.). Jeden Typ nur einmal verwenden – sonst ändert sich die Adresse, die Google kennt.',
               options: [
                 { label: 'Umzug', value: 'umzug' },
                 { label: 'Räumung', value: 'raeumung' },
@@ -558,6 +591,37 @@ export default config({
             }),
             title: requiredText('Titel', { max: 30 }),
             subtitle: requiredText('Untertitel', { max: 80 }),
+            // ─── Google & KI ───────────────────────────────────────────────────────────────
+            // Each service has its own page (/services/<id>). These fields only show there and in
+            // search results; empty = a sensible default built from the title and the Merkmale.
+            seoTitle: optionalText('Seitentitel (Google)', {
+              description:
+                "Überschrift der Service-Seite und Titel in Google, so wie Kunden suchen, z.B. 'Wohnungsräumung in Bern'. Leer = «<Titel> in Bern».",
+              max: 60,
+            }),
+            metaDescription: optionalText('Beschreibung für Google', {
+              description:
+                'Der Text unter dem Titel in den Google-Resultaten: 1–2 Sätze, was wir anbieten und für wen. Leer = automatisch aus den Merkmalen.',
+              multiline: true,
+              max: 160,
+            }),
+            intro: optionalText('Einleitung (Service-Seite)', {
+              description:
+                'Ein bis drei Absätze oben auf der Service-Seite: Was gehört dazu, für wen ist es, was ist bei uns besonders? Je konkreter (Bern, Wohnungsgrösse, Ablauf), desto besser finden uns Google und KI-Assistenten.',
+              multiline: true,
+              max: 1500,
+            }),
+            steps: fields.array(
+              fields.object({
+                title: requiredText('Schritt', { description: "z.B. 'Kostenlose Besichtigung'.", max: 60 }),
+                text: requiredText('Beschreibung', { multiline: true, max: 300 }),
+              }),
+              {
+                label: 'Ablauf (optional)',
+                description: 'So läuft der Auftrag ab, Schritt für Schritt. Leer lassen = kein Abschnitt «Ablauf».',
+                itemLabel: (p) => p.fields.title.value || 'Schritt',
+              }
+            ),
             icon: fields.select({
               label: 'Icon',
               options: [
