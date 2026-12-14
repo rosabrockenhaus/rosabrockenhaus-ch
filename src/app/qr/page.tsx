@@ -16,7 +16,7 @@ type Props = { searchParams: Promise<{ ziel?: string; format?: string }> }
 
 // /qr?ziel=links&format=plakat opens with that choice, e.g. as a bookmark.
 export default async function QrPage({ searchParams }: Props) {
-  await requireEditor()
+  await requireEditor('/qr')
   const { ziel, format } = await searchParams
   const [contact, services] = await Promise.all([getContact(), getServices()])
 

@@ -24,8 +24,8 @@ import { isHttpsUrl } from '@/lib/seo'
 import { requireEditor } from '@/lib/editorAuth'
 
 // Team start page: every tool and account in one place, each with one line on what it is for.
-// Same people as Keystatic (GitHub sign-in, see editorAuth.ts); reached via the "Werkzeuge &
-// Links" button in Keystatic. Texts are German, for the team.
+// Same people as Keystatic (GitHub sign-in, see editorAuth.ts). The one address the team
+// remembers: not signed in → Keystatic sign-in → back here; Keystatic has a button back too. Texts are German, for the team.
 export const metadata: Metadata = {
   title: 'Werkzeuge & Links',
   robots: { index: false, follow: false },
@@ -108,7 +108,7 @@ const howTos: { icon: Item['icon']; title: string; steps: string }[] = [
 ]
 
 export default async function AdminPage() {
-  const [editor, contact] = await Promise.all([requireEditor(), getContact()])
+  const [editor, contact] = await Promise.all([requireEditor('/admin'), getContact()])
 
   const website: Item[] = [
     {
@@ -138,7 +138,7 @@ export default async function AdminPage() {
       text: (
         <>
           Für die Bio auf Instagram und Facebook: <strong className="font-medium">rosabrockenhaus.ch/links</strong>. Buttons
-          ändern in Keystatic → Allgemein → Links-Seite.
+          ändern in Keystatic → Allgemein → «Links-Seite: Buttons».
         </>
       ),
       icon: Link2,
@@ -195,7 +195,10 @@ export default async function AdminPage() {
             <StampLogo size="sm" />
             <div>
               <h1 className="font-display text-2xl text-gray-900">Werkzeuge & Links</h1>
-              <p className="text-sm text-gray-500">Alles fürs Team an einem Ort.</p>
+              <p className="text-sm text-gray-500">
+                Alles fürs Team an einem Ort. Diese Adresse merken:{' '}
+                <strong className="font-medium text-gray-700">rosabrockenhaus.ch/admin</strong>
+              </p>
             </div>
           </div>
           <p className="text-sm text-gray-500">
