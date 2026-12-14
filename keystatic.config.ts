@@ -513,6 +513,21 @@ export default config({
             "Wo wir Umzüge, Räumungen usw. machen, z.B. 'Stadt Bern und Agglomeration (Köniz, Ostermundigen, Muri …)'. Wird Google und KI-Assistenten mitgeteilt. Leer = «Bern».",
           max: 160,
         }),
+        // Shown in the Impressum only when filled in.
+        uid: fields.text({
+          label: 'UID-Nummer (optional)',
+          description: "Unternehmens-Identifikationsnummer, z.B. 'CHE-123.456.789'. Erscheint im Impressum. Leer = nicht angezeigt.",
+          validation: {
+            pattern: { regex: /^$|^CHE-\d{3}\.\d{3}\.\d{3}$/, message: "Bitte im Format 'CHE-123.456.789' eingeben." },
+          },
+        }),
+        vatNumber: fields.text({
+          label: 'MWST-Nummer (optional)',
+          description: "Nur wenn der Verein mehrwertsteuerpflichtig ist, z.B. 'CHE-123.456.789 MWST'. Erscheint im Impressum. Leer = nicht angezeigt.",
+          validation: {
+            pattern: { regex: /^$|^CHE-\d{3}\.\d{3}\.\d{3} (MWST|TVA|IVA)$/, message: "Bitte im Format 'CHE-123.456.789 MWST' eingeben." },
+          },
+        }),
         serviceNote: optionalText('Hinweis unter den Öffnungszeiten', {
           description: 'z.B. dass Services auch ausserhalb der Öffnungszeiten möglich sind. Optional.',
           multiline: true,
