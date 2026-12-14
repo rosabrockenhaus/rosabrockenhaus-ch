@@ -3,7 +3,7 @@ import { absoluteUrl } from '@/lib/seo'
 
 // Search engines and AI assistants are welcome: being quoted by ChatGPT, Claude, Perplexity or
 // Gemini is part of the goal. They are named explicitly so the intent is clear to anyone reading
-// this file, even though the wildcard rule already allows them. Only the CMS is off limits.
+// this file, even though the wildcard rule already allows them. Only the CMS and the team pages are off limits.
 const AI_CRAWLERS = [
   'GPTBot', // OpenAI (training)
   'OAI-SearchBot', // ChatGPT search
@@ -18,7 +18,8 @@ const AI_CRAWLERS = [
   'CCBot', // Common Crawl, used by many models
 ]
 
-const disallow = ['/keystatic', '/api/']
+// Team pages (sign-in required) are listed too, so crawlers don't waste time on redirects.
+const disallow = ['/keystatic', '/api/', '/admin', '/qr']
 
 export default function robots(): MetadataRoute.Robots {
   return {

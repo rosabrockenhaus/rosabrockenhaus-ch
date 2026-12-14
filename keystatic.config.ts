@@ -15,6 +15,9 @@ import { autoSlugTitle } from './src/keystatic/autoSlug'
 // The client ID itself isn't secret — it's already visible in the GitHub OAuth redirect URL.
 export const isGithubStorageConfigured = Boolean(process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID)
 
+/** The repository Keystatic commits to. Also used by src/lib/editorAuth.ts to check who may open /admin. */
+export const GITHUB_REPO = { owner: 'rosabrockenhaus', name: 'rosabrockenhaus-ch' }
+
 // ─── Editor guard-rails ──────────────────────────────────────────────────────────────────────────
 // The site is maintained by non-technical editors. Everything below exists so the Keystatic form
 // itself prevents edits that would break the site — rather than relying on "nicht ändern" labels:
@@ -102,7 +105,7 @@ export default config({
   // throws a hard error at build time if KEYSTATIC_GITHUB_CLIENT_ID/SECRET/KEYSTATIC_SECRET are
   // missing, which would break `next build` for the whole site, not just /keystatic.
   storage: isGithubStorageConfigured
-    ? { kind: 'github', repo: { owner: 'rosabrockenhaus', name: 'rosabrockenhaus-ch' } }
+    ? { kind: 'github', repo: GITHUB_REPO }
     : { kind: 'local' },
 
   ui: {
@@ -112,7 +115,7 @@ export default config({
       Brockenhaus: ['categories', 'hours'],
       Services: ['services'],
       Verein: ['verein', 'vereinAngebot', 'vereinWerkstaetten', 'team'],
-      Allgemein: ['contact', 'blog'],
+      Allgemein: ['contact', 'blog', 'links'],
     },
   },
 
@@ -262,6 +265,49 @@ export default config({
           description: 'Zeigt im Banner einen Button «Mehr erfahren» zu diesem Blog-Beitrag.',
           collection: 'blog',
         }),
+      },
+    }),
+
+    // rosabrockenhaus.ch/links: the page behind the Instagram/Facebook bio link and the QR codes
+    // on the counter. Phone, route, Google review, social icons and opening hours are added
+    // automatically from Kontaktdaten / Öffnungszeiten.
+    links: singleton({
+      label: 'Links-Seite (Instagram, QR-Code)',
+      path: 'content/links',
+      format: { data: 'json' },
+      schema: {
+        intro: optionalText('Kurzer Text unter dem Logo', { description: "z.B. 'Brockenhaus, Umzug & Räumung in Bern – gemeinnützig.'", max: 100 }),
+        showAktuell: fields.checkbox({
+          label: 'Aktuellsten Beitrag zuoberst zeigen',
+          description: 'Zeigt den neusten «Aktuell»-Beitrag (Aktion, Anlass) als ersten Button – verschwindet automatisch, wenn er abgelaufen ist.',
+          defaultValue: true,
+        }),
+        buttons: fields.array(
+          fields.object({
+            label: requiredText('Text des Buttons', { max: 50 }),
+            target: fields.conditional(
+              fields.select({
+                label: 'Ziel',
+                options: [
+                  { label: 'Seite dieser Website', value: 'page' },
+                  { label: 'Anderer Link (https://…)', value: 'url' },
+                ],
+                defaultValue: 'page',
+              }),
+              {
+                page: pageLink('Seite', '/services'),
+                url: httpsUrl('Link', 'Vollständiger Link, der mit https:// beginnt.'),
+              }
+            ),
+            highlight: fields.checkbox({ label: 'Hervorheben (rosa)', defaultValue: false }),
+          }),
+          {
+            label: 'Buttons',
+            description: 'In dieser Reihenfolge angezeigt. Weniger ist mehr: 4–6 Buttons.',
+            itemLabel: (p) => p.fields.label.value,
+            validation: { length: { max: 10 } },
+          }
+        ),
       },
     }),
 
