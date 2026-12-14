@@ -18,6 +18,9 @@ type PostBase = {
   readingTime: number
   /** Id of the related service ('' = none), set under "Passender Service" in Keystatic */
   service: string
+  /** Cover photo, a public path like /media/blog/<slug>/image.jpg ('' = none) */
+  image: string
+  imageAlt: string
 }
 
 export type RatgeberPost = PostBase & { kind: 'ratgeber'; order: number }
@@ -49,6 +52,16 @@ function isoDay(value: unknown): string {
   return typeof value === 'string' ? value : ''
 }
 
+/**
+ * An image path the site can actually serve: a file in public/, i.e. starting with "/" (Keystatic
+ * writes /media/blog/…). Anything else, e.g. a bare "IMG_8819.jpeg" that Keystatic once stored next
+ * to the post outside public/, would be a broken image, so it is dropped.
+ */
+export function publicImage(value: unknown): string {
+  if (typeof value !== 'string') return ''
+  return /^\/(?!\/)/.test(value) ? value : ''
+}
+
 function parsePost(file: string, today: string): BlogPost {
   const slug = file.replace(/\.md$/, '')
   const { data, content } = matter(fs.readFileSync(path.join(blogDir, file), 'utf8'))
@@ -60,6 +73,8 @@ function parsePost(file: string, today: string): BlogPost {
     category: String(data.category ?? ''),
     readingTime: Number(data.readingTime ?? 1),
     service: String(data.service ?? ''),
+    image: publicImage(data.image),
+    imageAlt: String(data.imageAlt ?? ''),
   }
   const kind = data.kind as { discriminant?: string; value?: Record<string, unknown> } | undefined
 

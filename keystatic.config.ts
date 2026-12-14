@@ -198,9 +198,30 @@ export default config({
           defaultValue: 2,
           validation: { isRequired: true, min: 1, max: 60 },
         }),
+        // Shown on the blog overview card and at the top of the post. Without one, the card keeps
+        // the date (Aktuell) or category emoji (Ratgeber) placeholder.
+        image: fields.image({
+          label: 'Titelbild (optional)',
+          description:
+            'Erscheint in der Übersicht «Blog» und oben im Beitrag. Querformat (4:3 oder 16:9), am besten kleiner als 1 MB. Leer lassen = farbige Karte mit Datum bzw. Symbol.',
+          directory: 'public/media/blog',
+          publicPath: '/media/blog/',
+        }),
+        imageAlt: optionalText('Titelbild: Bildbeschreibung', {
+          description: "Was ist auf dem Bild zu sehen? Für Google und blinde Menschen, z.B. 'Weihnachtsdeko auf einer Holzkommode'.",
+          max: 120,
+        }),
         // The site reads content/blog/*.md; Keystatic's default would be .mdoc, which made it
         // list no existing posts and save new ones where the site never looks.
-        body: fields.markdoc({ label: 'Inhalt', extension: 'md' }),
+        // Images inserted in the text must land in public/ (served by the site). Keystatic's default
+        // stores them next to the post in content/blog/<slug>/body/, where the site cannot serve them.
+        body: fields.markdoc({
+          label: 'Inhalt',
+          extension: 'md',
+          options: {
+            image: { directory: 'public/media/blog', publicPath: '/media/blog/' },
+          },
+        }),
       },
     }),
   },

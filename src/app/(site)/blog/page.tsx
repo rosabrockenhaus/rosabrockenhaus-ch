@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Clock, CalendarDays } from 'lucide-react'
 import { getAllBlogPosts } from '@/lib/blog'
 
@@ -57,8 +58,25 @@ export default function BlogPage() {
                 key={post.slug}
                 className="group bg-white border border-gray-100 rounded-2xl overflow-hidden hover:border-rosa-200 hover:shadow-md transition-all duration-300 flex flex-col"
               >
-                {/* Image: Aktuell posts show their date, Ratgeber posts the category emoji */}
-                {post.kind === 'aktuell' ? (
+                {/* Image: the cover photo if set; otherwise Aktuell posts show their date, Ratgeber posts the category emoji */}
+                {post.image ? (
+                  <div className="relative aspect-video bg-cream-100">
+                    <Image
+                      src={post.image}
+                      alt={post.imageAlt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
+                    />
+                    {post.kind === 'aktuell' && (
+                      <span className="absolute left-3 bottom-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rosa-600 text-white text-xs font-medium shadow-sm">
+                        <CalendarDays size={12} />
+                        {post.dateLabel}
+                        {post.time && ` · ${post.time}`}
+                      </span>
+                    )}
+                  </div>
+                ) : post.kind === 'aktuell' ? (
                   <div className="aspect-video bg-gradient-to-br from-rosa-500 to-rosa-700 text-white flex flex-col items-center justify-center gap-1 px-4 text-center">
                     <span className="text-xs font-medium uppercase tracking-wider text-rosa-100">Aktuell</span>
                     <span className="font-display text-2xl leading-tight">{post.dateLabel}</span>

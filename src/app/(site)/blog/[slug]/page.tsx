@@ -4,14 +4,29 @@ import Link from 'next/link'
 import React from 'react'
 import Markdoc, { type Config } from '@markdoc/markdoc'
 import { Clock, ArrowLeft, ArrowRight, CalendarDays, Info } from 'lucide-react'
-import { getAllBlogSlugs, getBlogPost, type AktuellPost, type BlogPost } from '@/lib/blog'
+import Image from 'next/image'
+import { getAllBlogSlugs, getBlogPost, publicImage, type AktuellPost, type BlogPost } from '@/lib/blog'
 import { getServices } from '@/lib/content'
 import { JsonLd, ORG_ID, absoluteUrl, breadcrumbJsonLd, servicePath } from '@/lib/seo'
 
 // Post bodies are Markdoc (what Keystatic's editor writes). Links are what matter most for SEO:
 // internal ones go through next/link, external ones open in a new tab.
 const markdocConfig: Config = {
-  nodes: { link: { ...Markdoc.nodes.link, render: 'BlogLink' } },
+  nodes: {
+    link: { ...Markdoc.nodes.link, render: 'BlogLink' },
+    image: { ...Markdoc.nodes.image, render: 'BlogImage' },
+  },
+}
+
+// Photos inserted in the text. Their size is unknown (editors upload anything), so a plain <img>
+// at full column width rather than next/image, which needs dimensions.
+function BlogImage({ src, alt, title }: { src: string; alt?: string; title?: string }) {
+  const url = publicImage(src)
+  if (!url) return null
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={url} alt={alt ?? ''} title={title} loading="lazy" className="block w-full h-auto rounded-2xl my-6" />
+  )
 }
 
 function BlogLink({ href, title, children }: { href: string; title?: string; children: React.ReactNode }) {
@@ -54,6 +69,7 @@ function eventJsonLd(post: AktuellPost) {
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     url: `https://www.rosabrockenhaus.ch/blog/${post.slug}`,
+    ...(post.image && { image: absoluteUrl(post.image) }),
     location: {
       '@type': 'Place',
       name: 'Rosa Brockenhaus',
@@ -82,6 +98,7 @@ function articleJsonLd(post: BlogPost, serviceTitle?: string) {
       mainEntityOfPage: url,
       inLanguage: 'de-CH',
       articleSection: post.category,
+      ...(post.image && { image: absoluteUrl(post.image) }),
       author: { '@id': ORG_ID },
       publisher: { '@id': ORG_ID },
       ...(serviceTitle && {
@@ -160,6 +177,18 @@ export default async function BlogPostPage({ params }: Props) {
 
       <section className="section-padding bg-white">
         <div className="container-base max-w-3xl">
+          {post.image && (
+            <div className="relative aspect-[4/3] sm:aspect-video mb-10 rounded-2xl overflow-hidden bg-cream-100">
+              <Image
+                src={post.image}
+                alt={post.imageAlt}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+            </div>
+          )}
           {isOver && (
             <div className="mb-10 flex gap-3 p-5 rounded-2xl bg-cream-50 border border-cream-200 text-gray-700">
               <Info size={20} className="text-rosa-600 shrink-0 mt-0.5" />
@@ -172,7 +201,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           )}
           <article className={articleClass}>
-            {Markdoc.renderers.react(content, React, { components: { BlogLink } })}
+            {Markdoc.renderers.react(content, React, { components: { BlogLink, BlogImage } })}
           </article>
 
           {service && (
