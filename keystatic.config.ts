@@ -112,7 +112,7 @@ export default config({
       Brockenhaus: ['categories', 'hours'],
       Services: ['services'],
       Verein: ['verein', 'vereinAngebot', 'vereinWerkstaetten', 'team'],
-      Allgemein: ['contact', 'blog'],
+      Allgemein: ['contact', 'blog', 'links'],
     },
   },
 
@@ -262,6 +262,49 @@ export default config({
           description: 'Zeigt im Banner einen Button «Mehr erfahren» zu diesem Blog-Beitrag.',
           collection: 'blog',
         }),
+      },
+    }),
+
+    // rosabrockenhaus.ch/links: the page behind the Instagram/Facebook bio link and the QR codes
+    // on the counter. Phone, route, Google review, social icons and opening hours are added
+    // automatically from Kontaktdaten / Öffnungszeiten.
+    links: singleton({
+      label: 'Links-Seite (Instagram, QR-Code)',
+      path: 'content/links',
+      format: { data: 'json' },
+      schema: {
+        intro: optionalText('Kurzer Text unter dem Logo', { description: "z.B. 'Brockenhaus, Umzug & Räumung in Bern – gemeinnützig.'", max: 100 }),
+        showAktuell: fields.checkbox({
+          label: 'Aktuellsten Beitrag zuoberst zeigen',
+          description: 'Zeigt den neusten «Aktuell»-Beitrag (Aktion, Anlass) als ersten Button – verschwindet automatisch, wenn er abgelaufen ist.',
+          defaultValue: true,
+        }),
+        buttons: fields.array(
+          fields.object({
+            label: requiredText('Text des Buttons', { max: 50 }),
+            target: fields.conditional(
+              fields.select({
+                label: 'Ziel',
+                options: [
+                  { label: 'Seite dieser Website', value: 'page' },
+                  { label: 'Anderer Link (https://…)', value: 'url' },
+                ],
+                defaultValue: 'page',
+              }),
+              {
+                page: pageLink('Seite', '/services'),
+                url: httpsUrl('Link', 'Vollständiger Link, der mit https:// beginnt.'),
+              }
+            ),
+            highlight: fields.checkbox({ label: 'Hervorheben (rosa)', defaultValue: false }),
+          }),
+          {
+            label: 'Buttons',
+            description: 'In dieser Reihenfolge angezeigt. Weniger ist mehr: 4–6 Buttons.',
+            itemLabel: (p) => p.fields.label.value,
+            validation: { length: { max: 10 } },
+          }
+        ),
       },
     }),
 

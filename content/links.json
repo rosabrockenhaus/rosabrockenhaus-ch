@@ -1,0 +1,31 @@
+{
+  "intro": "Brockenhaus, Umzug, Räumung & Reinigung in Bern – gemeinnützig.",
+  "showAktuell": true,
+  "buttons": [
+    {
+      "label": "Offerte anfragen: Umzug, Räumung, Reinigung",
+      "target": { "discriminant": "page", "value": "/services" },
+      "highlight": true
+    },
+    {
+      "label": "Brockenhaus: Sortiment & Öffnungszeiten",
+      "target": { "discriminant": "page", "value": "/brockenhaus" },
+      "highlight": false
+    },
+    {
+      "label": "Möbel & Sachen spenden (Abholung)",
+      "target": { "discriminant": "page", "value": "/services/abholung" },
+      "highlight": false
+    },
+    {
+      "label": "Aktionen & Blog",
+      "target": { "discriminant": "page", "value": "/blog" },
+      "highlight": false
+    },
+    {
+      "label": "Verein & Arbeitsplätze",
+      "target": { "discriminant": "page", "value": "/verein" },
+      "highlight": false
+    }
+  ]
+}
