@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import KeystaticApp from './keystatic'
+import ReturnAfterSignIn from './ReturnAfterSignIn'
 import { isGithubStorageConfigured } from '../../../keystatic.config'
 
 export default function Layout() {
@@ -9,16 +10,18 @@ export default function Layout() {
     notFound()
   }
 
-  // Keystatic's dashboard can't hold custom content, so the team tools (/admin) get a floating
-  // button on top of it. A plain <a>: /admin is a different app section with its own layout.
+  // /admin is the one address the team remembers. Keystatic's dashboard can't hold custom content,
+  // so a floating button leads back there, and editors sent here to sign in return automatically.
+  // A plain <a>: /admin is a different app section with its own layout.
   return (
     <>
       <KeystaticApp />
+      <ReturnAfterSignIn />
       <a
         href="/admin"
         className="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full bg-rosa-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg hover:bg-rosa-800"
       >
-        Werkzeuge & Links →
+        ← Übersicht (/admin)
       </a>
     </>
   )

@@ -2,12 +2,12 @@ import 'server-only'
 import { cookies } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { GITHUB_REPO, isGithubStorageConfigured } from '../../keystatic.config'
+import type { ReturnPage } from './teamPages'
 
 // Gate for the team pages (/admin, /qr): the same people who can edit the site in Keystatic.
 // Signing in to Keystatic with GitHub leaves the `keystatic-gh-access-token` cookie (path /,
-// ~8 h); we ask GitHub whether that user may push to the site's repository. No token or no
-// access → back to /keystatic, which signs in or refreshes the token, and offers the
-// "Werkzeuge & Links" button to come back here.
+// ~8 h); we ask GitHub whether that user may push to the site's repository. No token → /keystatic
+// to sign in (or refresh the token), which then returns to the page (keystatic/ReturnAfterSignIn).
 
 export type Editor = { login: string }
 
@@ -27,8 +27,8 @@ async function githubEditor(token: string): Promise<Editor | null> {
   }
 }
 
-/** Returns the signed-in editor, or redirects to Keystatic's sign-in. */
-export async function requireEditor(): Promise<Editor> {
+/** Returns the signed-in editor, or redirects to Keystatic's sign-in (and back to `page` afterwards). */
+export async function requireEditor(page: ReturnPage): Promise<Editor> {
   // Read first, in every case: it makes the page render per request, never as a static page.
   const token = (await cookies()).get('keystatic-gh-access-token')?.value
   if (!isGithubStorageConfigured) {
@@ -36,7 +36,10 @@ export async function requireEditor(): Promise<Editor> {
     if (process.env.NODE_ENV === 'production') notFound()
     return { login: 'lokal' }
   }
-  const editor = token ? await githubEditor(token) : null
+  // Not signed in: sign in on /keystatic, which then sends the editor back here. Signed in but
+  // without access to the repository: plain /keystatic, without coming back (that would loop).
+  if (!token) redirect(`/keystatic?zurueck=${encodeURIComponent(page)}`)
+  const editor = await githubEditor(token)
   if (!editor) redirect('/keystatic')
   return editor
 }

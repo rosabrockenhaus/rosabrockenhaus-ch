@@ -272,7 +272,7 @@ export default config({
     // on the counter. Phone, route, Google review, social icons and opening hours are added
     // automatically from Kontaktdaten / Öffnungszeiten.
     links: singleton({
-      label: 'Links-Seite (Instagram, QR-Code)',
+      label: 'Links-Seite: Buttons',
       path: 'content/links',
       format: { data: 'json' },
       schema: {
