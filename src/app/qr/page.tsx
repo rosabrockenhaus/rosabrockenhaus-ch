@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import QrStudio, { type QrTarget } from '@/components/qr/QrStudio'
 import { getContact, getServices } from '@/lib/content'
 import { isHttpsUrl, SITE_URL, servicePath } from '@/lib/seo'
+import { requireEditor } from '@/lib/editorAuth'
 
 // Internal tool for the team: QR codes on business cards or an A4 poster, printed or saved as PDF.
-// Outside the (site) group so the printout has no navbar/footer. Not linked anywhere, not indexed.
+// Outside the (site) group so the printout has no navbar/footer. Team only (GitHub sign-in, see
+// editorAuth.ts), reached from /admin; not indexed.
 export const metadata: Metadata = {
   title: 'QR-Code erstellen',
   robots: { index: false, follow: false },
@@ -14,6 +16,7 @@ type Props = { searchParams: Promise<{ ziel?: string; format?: string }> }
 
 // /qr?ziel=links&format=plakat opens with that choice, e.g. as a bookmark.
 export default async function QrPage({ searchParams }: Props) {
+  await requireEditor()
   const { ziel, format } = await searchParams
   const [contact, services] = await Promise.all([getContact(), getServices()])
 

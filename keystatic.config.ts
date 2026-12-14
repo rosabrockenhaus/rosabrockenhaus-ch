@@ -15,6 +15,9 @@ import { autoSlugTitle } from './src/keystatic/autoSlug'
 // The client ID itself isn't secret — it's already visible in the GitHub OAuth redirect URL.
 export const isGithubStorageConfigured = Boolean(process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_CLIENT_ID)
 
+/** The repository Keystatic commits to. Also used by src/lib/editorAuth.ts to check who may open /admin. */
+export const GITHUB_REPO = { owner: 'rosabrockenhaus', name: 'rosabrockenhaus-ch' }
+
 // ─── Editor guard-rails ──────────────────────────────────────────────────────────────────────────
 // The site is maintained by non-technical editors. Everything below exists so the Keystatic form
 // itself prevents edits that would break the site — rather than relying on "nicht ändern" labels:
@@ -102,7 +105,7 @@ export default config({
   // throws a hard error at build time if KEYSTATIC_GITHUB_CLIENT_ID/SECRET/KEYSTATIC_SECRET are
   // missing, which would break `next build` for the whole site, not just /keystatic.
   storage: isGithubStorageConfigured
-    ? { kind: 'github', repo: { owner: 'rosabrockenhaus', name: 'rosabrockenhaus-ch' } }
+    ? { kind: 'github', repo: GITHUB_REPO }
     : { kind: 'local' },
 
   ui: {
