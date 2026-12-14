@@ -6,8 +6,9 @@ import { getTeam, getVerein, getVereinAngebot, getVereinWerkstaetten } from '@/l
 import CopyIban from '@/components/verein/CopyIban'
 
 export const metadata: Metadata = {
-  title: 'Über uns – Verein',
-  description: 'Erfahren Sie mehr über den gemeinnützigen Rosa Brockenhaus Hilfswerkverein Bern.',
+  title: 'Über uns – gemeinnütziger Verein',
+  description: 'Der Rosa Brockenhaus Hilfswerkverein in Bern: Brockenhaus, Werkstätte und Services für Nachhaltigkeit und berufliche Wiedereingliederung.',
+  alternates: { canonical: '/verein' },
 }
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {

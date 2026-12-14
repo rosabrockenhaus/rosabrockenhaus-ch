@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import { getVereinAngebot } from '@/lib/content'
 
 export const metadata: Metadata = {
-  title: 'Angebot — Rosa Brockenhaus Bern',
+  title: 'Angebot – Arbeits- und Praktikumsplätze',
   description: 'Arbeits- und Praktikumsplätze für Menschen in Reintegration, nach Burnout, mit Behinderung oder in beruflicher Neuorientierung.',
+  alternates: { canonical: '/verein/angebot' },
 }
 
 export default async function AngebotPage() {

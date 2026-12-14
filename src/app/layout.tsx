@@ -36,17 +36,15 @@ const roughneck = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.rosabrockenhaus.ch'),
   title: {
-    default: 'Rosa Brockenhaus Bern – Secondhand, Umzug & Räumung',
+    default: 'Rosa Brockenhaus Bern – Umzug, Räumung, Reinigung & Brockenhaus',
     template: '%s | Rosa Brockenhaus Bern',
   },
   description:
-    'Gemeinnütziger Brockenhaus-Verein in Bern. Secondhand kaufen, abgeben und entsorgen — Umzug, Räumung & Reinigung.',
-  keywords: ['Brockenhaus Bern', 'Secondhand Bern', 'Räumung Bern', 'Umzug Bern', 'Reinigung Bern', 'Broki Bern', 'Secondhand Möbel Bern'],
+    'Umzug, Wohnungsräumung, Endreinigung mit Abgabegarantie, Entsorgung und Abholung in Bern – vom gemeinnützigen Rosa Brockenhaus. Dazu Secondhand im Brockenhaus.',
   openGraph: {
     siteName: 'Rosa Brockenhaus Bern',
     locale: 'de_CH',
     type: 'website',
-    url: 'https://www.rosabrockenhaus.ch',
   },
   twitter: {
     card: 'summary_large_image',
@@ -56,25 +54,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-}
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': ['LocalBusiness', 'NGO'],
-  name: 'Rosa Brockenhaus Hilfswerkverein',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Wankdorffeldstrasse 96',
-    postalCode: '3014',
-    addressLocality: 'Bern',
-    addressCountry: 'CH',
-  },
-  hasMap: 'https://maps.app.goo.gl/VAe9Us6892JBg7GZ9',
-  telephone: '+41319917700',
-  email: 'mail@rosabrockenhaus.ch',
-  openingHours: ['Mo-Fr 12:00-18:00', 'Sa 10:00-17:00'],
-  url: 'https://www.rosabrockenhaus.ch',
-  foundingDate: '2010',
 }
 
 export default function RootLayout({
@@ -87,12 +66,6 @@ export default function RootLayout({
       lang="de"
       className={`${inter.variable} ${playfair.variable} ${geistMono.variable} ${roughneck.variable} h-full antialiased`}
     >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <Analytics />

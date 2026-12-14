@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Clock, CalendarDays } from 'lucide-react'
 import { getAllBlogPosts } from '@/lib/blog'
 
 export const metadata: Metadata = {
-  title: 'Blog',
+  title: 'Blog – Ratgeber zu Umzug, Räumung, Reinigung & Secondhand',
   description:
-    'Tipps und Wissenswertes rund um Secondhand, Nachhaltigkeit und das Rosa Brockenhaus in Bern.',
+    'Tipps und Checklisten zu Umzug, Wohnungsräumung, Endreinigung und Entsorgung in Bern – dazu Aktuelles aus dem Rosa Brockenhaus.',
+  alternates: { canonical: '/blog' },
 }
 
 const categoryColors: Record<string, string> = {
@@ -14,6 +16,9 @@ const categoryColors: Record<string, string> = {
   Nachhaltigkeit: 'bg-green-50 text-green-700',
   Verein: 'bg-rosa-50 text-rosa-700',
   Werkstätte: 'bg-amber-50 text-amber-700',
+  'Umzug & Räumung': 'bg-rosa-100 text-rosa-800',
+  Reinigung: 'bg-sky-50 text-sky-700',
+  Entsorgung: 'bg-emerald-50 text-emerald-700',
 }
 
 const categoryEmoji: Record<string, string> = {
@@ -21,6 +26,9 @@ const categoryEmoji: Record<string, string> = {
   Nachhaltigkeit: '🌱',
   Verein: '🤝',
   Werkstätte: '🧵',
+  'Umzug & Räumung': '🚚',
+  Reinigung: '✨',
+  Entsorgung: '♻️',
 }
 
 export default function BlogPage() {
@@ -36,8 +44,8 @@ export default function BlogPage() {
           </p>
           <h1 className="text-gray-900 mb-4">Rund ums Brockenhaus</h1>
           <p className="text-gray-600 max-w-lg">
-            Aktionen, Anlässe und Wissenswertes rund um Secondhand, Nachhaltigkeit und das Rosa
-            Brockenhaus in Bern.
+            Ratgeber zu Umzug, Räumung, Reinigung und Entsorgung in Bern – dazu Aktionen, Anlässe
+            und Wissenswertes rund um Secondhand und das Rosa Brockenhaus.
           </p>
         </div>
       </section>
@@ -50,8 +58,25 @@ export default function BlogPage() {
                 key={post.slug}
                 className="group bg-white border border-gray-100 rounded-2xl overflow-hidden hover:border-rosa-200 hover:shadow-md transition-all duration-300 flex flex-col"
               >
-                {/* Image: Aktuell posts show their date, Ratgeber posts the category emoji */}
-                {post.kind === 'aktuell' ? (
+                {/* Image: the cover photo if set; otherwise Aktuell posts show their date, Ratgeber posts the category emoji */}
+                {post.image ? (
+                  <div className="relative aspect-video bg-cream-100">
+                    <Image
+                      src={post.image}
+                      alt={post.imageAlt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
+                    />
+                    {post.kind === 'aktuell' && (
+                      <span className="absolute left-3 bottom-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rosa-600 text-white text-xs font-medium shadow-sm">
+                        <CalendarDays size={12} />
+                        {post.dateLabel}
+                        {post.time && ` · ${post.time}`}
+                      </span>
+                    )}
+                  </div>
+                ) : post.kind === 'aktuell' ? (
                   <div className="aspect-video bg-gradient-to-br from-rosa-500 to-rosa-700 text-white flex flex-col items-center justify-center gap-1 px-4 text-center">
                     <span className="text-xs font-medium uppercase tracking-wider text-rosa-100">Aktuell</span>
                     <span className="font-display text-2xl leading-tight">{post.dateLabel}</span>

@@ -4,6 +4,8 @@ import { ArrowRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import SuggestedPage from '@/components/notfound/SuggestedPage'
+import { getServices } from '@/lib/content'
+import { servicePath } from '@/lib/seo'
 
 // Shown for any URL that does not exist (yet or anymore), and for blog posts that were deleted.
 // Renders in the root layout only, so it brings its own Navbar and Footer.
@@ -23,10 +25,11 @@ const pages = [
   { href: '/kontakt', label: 'Kontakt', text: 'Adresse, Telefon und Anfahrt.' },
 ]
 
-export default function NotFound() {
+export default async function NotFound() {
+  const services = await getServices()
   return (
     <>
-      <Navbar />
+      <Navbar services={services.map((s) => ({ href: servicePath(s.id), label: s.title }))} />
       <main className="flex-1">
         <section className="pt-40 pb-12 bg-cream-50 border-b border-rosa-100">
           <div className="container-base">

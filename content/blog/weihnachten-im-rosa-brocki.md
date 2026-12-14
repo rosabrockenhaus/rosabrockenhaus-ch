@@ -9,8 +9,10 @@ kind:
     date: 2026-11-12
 category: Brockenhaus
 readingTime: 2
+image: /media/blog/weihnachten-im-rosa-brocki/IMG_8811.jpeg
+imageAlt: Kommode voller Weihnachtsdeko mit Engeln, Kerzen und Figuren im Rosa Brockenhaus
 ---
-**![](IMG_8819.jpeg)**
+![Weihnachts-Musikbox mit Figuren, die Glockenspiel spielen, für Fr. 150.–](/media/blog/weihnachten-im-rosa-brocki/IMG_8819.jpeg)
 
 **Weihnachten im Rosa Brocki**
 
@@ -33,5 +35,3 @@ Weihnachten ist das Fest der Fülle, und gerade deshalb tut es gut, bewusst zu w
 Wir wünschen Ihnen eine gemütliche, fröhliche und besinnliche Weihnachtszeit. Schauen Sie vorbei, stöbern Sie in Ruhe und lassen Sie sich überraschen.
 
 Ihr Rosa Brockenhaus-Team
-
-**![](IMG_8811.jpeg)**

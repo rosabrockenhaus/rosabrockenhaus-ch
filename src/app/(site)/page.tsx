@@ -8,9 +8,11 @@ import { getAllBlogPosts } from '@/lib/blog'
 import { getHomepage, getServices, getFeaturedCategories } from '@/lib/content'
 
 export const metadata: Metadata = {
-  title: 'Rosa Brockenhaus Bern – Brockenhaus, Werkstätte & Services',
+  // absolute: the brand is already in it, so no "| Rosa Brockenhaus Bern" suffix
+  title: { absolute: 'Rosa Brockenhaus Bern – Umzug, Räumung, Reinigung & Brockenhaus' },
   description:
-    'Gemeinnütziger Brockenhaus-Verein in Bern. Secondhand kaufen, abgeben und entsorgen — Umzug, Räumung & Reinigung.',
+    'Umzug, Wohnungsräumung, Endreinigung mit Abgabegarantie, Entsorgung und Abholung in Bern – vom gemeinnützigen Rosa Brockenhaus. Dazu Secondhand im Brockenhaus.',
+  alternates: { canonical: '/' },
 }
 
 export default async function HomePage() {

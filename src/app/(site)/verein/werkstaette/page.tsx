@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import { getVereinWerkstaetten } from '@/lib/content'
 
 export const metadata: Metadata = {
-  title: 'Werkstätte — Rosa Brockenhaus Bern',
+  title: 'Werkstätte – Textil, Elektro, Möbel & Velo',
   description: 'Werkstätte für eine zweite Chance: Textil, Elektro, Möbel, Geschirr und Velo.',
+  alternates: { canonical: '/verein/werkstaette' },
 }
 
 export default async function WerkstaettenPage() {

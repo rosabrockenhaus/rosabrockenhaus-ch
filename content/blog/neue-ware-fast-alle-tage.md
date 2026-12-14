@@ -17,8 +17,8 @@ Wer regelmässig im Rosa Brockenhaus in Bern vorbeischaut, findet immer wieder e
 Unser Sortiment stammt aus drei Quellen:
 
 - **Spenden:** Privatpersonen bringen gut erhaltene Gegenstände direkt zu uns ins Brockenhaus.
-- **Räumungen:** Bei [Wohnungs- und Hausräumungen](/services#raeumung) behalten wir alles, was noch ein zweites Leben verdient.
-- **Abholungen:** Auf Anfrage [holen wir Möbel und Gegenstände bei Ihnen zu Hause ab](/services#abholung).
+- **Räumungen:** Bei [Wohnungs- und Hausräumungen](/services/raeumung) behalten wir alles, was noch ein zweites Leben verdient.
+- **Abholungen:** Auf Anfrage [holen wir Möbel und Gegenstände bei Ihnen zu Hause ab](/services/abholung).
 
 Jedes Stück wird von unserem Team geprüft, bevor es in den Verkauf kommt.
 
