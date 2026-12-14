@@ -1,5 +1,6 @@
 import { config, fields, collection, singleton } from '@keystatic/core'
 import { autoSlugTitle } from './src/keystatic/autoSlug'
+import { TEAM_ICON_OPTIONS, TEAM_PAGES } from './src/lib/teamPages'
 
 // 'local' storage needs zero authentication — it just reads/writes the filesystem directly. That's
 // fine on a developer's own machine, but if a production deploy ever falls back to it (because the
@@ -116,6 +117,7 @@ export default config({
       Services: ['services'],
       Verein: ['verein', 'vereinAngebot', 'vereinWerkstaetten', 'team'],
       Allgemein: ['contact', 'blog', 'links'],
+      Team: ['teamPage'],
     },
   },
 
@@ -265,6 +267,67 @@ export default config({
           description: 'Zeigt im Banner einen Button «Mehr erfahren» zu diesem Blog-Beitrag.',
           collection: 'blog',
         }),
+      },
+    }),
+
+    // The team start page /admin (sign-in required). Fixed in the code, so nobody can lock
+    // themselves out: the header, the Keystatic card, the missing-review-link notice and the
+    // Handbuch guides (content/handbuch/*.md). Everything else is edited here.
+    teamPage: singleton({
+      label: 'Team-Seite (/admin)',
+      path: 'content/team-page',
+      format: { data: 'json' },
+      schema: {
+        intro: optionalText('Hinweis oben auf der Seite', {
+          description: "Erscheint oben auf /admin, z.B. 'Diese Woche: Weihnachtsaktion vorbereiten'. Leer = kein Hinweis.",
+          multiline: true,
+          max: 300,
+        }),
+        sections: fields.array(
+          fields.object({
+            title: requiredText('Kategorie', { description: "z.B. 'Werkzeuge' oder 'Google & Statistik'.", max: 40 }),
+            links: fields.array(
+              fields.object({
+                title: requiredText('Titel', { max: 50 }),
+                description: optionalText('Beschreibung', { description: 'Wofür ist der Link? Ein bis zwei Sätze.', multiline: true, max: 220 }),
+                icon: fields.select({ label: 'Symbol', options: [...TEAM_ICON_OPTIONS], defaultValue: 'link' }),
+                target: fields.conditional(
+                  fields.select({
+                    label: 'Ziel',
+                    options: [
+                      { label: 'Seite dieser Website', value: 'page' },
+                      { label: 'Anderer Link (https://…)', value: 'url' },
+                      { label: 'Aus den Kontaktdaten (Instagram, Facebook, Google …)', value: 'kontakt' },
+                    ],
+                    defaultValue: 'url',
+                  }),
+                  {
+                    page: fields.select({ label: 'Seite', options: [...TEAM_PAGES, ...SITE_PAGES], defaultValue: '/qr' }),
+                    url: httpsUrl('Link', 'Vollständiger Link, der mit https:// beginnt.'),
+                    kontakt: fields.select({
+                      label: 'Link aus den Kontaktdaten',
+                      description: 'Wird in Keystatic → Kontaktdaten gepflegt. Ist er dort leer, wird die Karte nicht angezeigt.',
+                      options: [
+                        { label: 'Instagram', value: 'instagram' },
+                        { label: 'Facebook', value: 'facebook' },
+                        { label: 'Google-Bewertungslink', value: 'googleReview' },
+                        { label: 'Google Maps', value: 'maps' },
+                      ],
+                      defaultValue: 'instagram',
+                    }),
+                  }
+                ),
+              }),
+              { label: 'Links', itemLabel: (p) => p.fields.title.value || 'Link', validation: { length: { max: 12 } } }
+            ),
+          }),
+          {
+            label: 'Kategorien',
+            description: 'Jede Kategorie ist ein Abschnitt auf /admin, mit ihren Links als Karten. Reihenfolge = Reihenfolge auf der Seite.',
+            itemLabel: (p) => p.fields.title.value || 'Kategorie',
+            validation: { length: { max: 10 } },
+          }
+        ),
       },
     }),
 

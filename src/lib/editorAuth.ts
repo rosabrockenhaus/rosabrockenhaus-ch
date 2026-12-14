@@ -2,7 +2,7 @@ import 'server-only'
 import { cookies } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { GITHUB_REPO, isGithubStorageConfigured } from '../../keystatic.config'
-import type { ReturnPage } from './teamPages'
+import { isReturnPage } from './teamPages'
 
 // Gate for the team pages (/admin, /qr): the same people who can edit the site in Keystatic.
 // Signing in to Keystatic with GitHub leaves the `keystatic-gh-access-token` cookie (path /,
@@ -28,7 +28,7 @@ async function githubEditor(token: string): Promise<Editor | null> {
 }
 
 /** Returns the signed-in editor, or redirects to Keystatic's sign-in (and back to `page` afterwards). */
-export async function requireEditor(page: ReturnPage): Promise<Editor> {
+export async function requireEditor(page: string): Promise<Editor> {
   // Read first, in every case: it makes the page render per request, never as a static page.
   const token = (await cookies()).get('keystatic-gh-access-token')?.value
   if (!isGithubStorageConfigured) {
@@ -38,7 +38,7 @@ export async function requireEditor(page: ReturnPage): Promise<Editor> {
   }
   // Not signed in: sign in on /keystatic, which then sends the editor back here. Signed in but
   // without access to the repository: plain /keystatic, without coming back (that would loop).
-  if (!token) redirect(`/keystatic?zurueck=${encodeURIComponent(page)}`)
+  if (!token) redirect(isReturnPage(page) ? `/keystatic?zurueck=${encodeURIComponent(page)}` : '/keystatic')
   const editor = await githubEditor(token)
   if (!editor) redirect('/keystatic')
   return editor
