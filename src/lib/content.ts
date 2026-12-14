@@ -45,3 +45,4 @@ export const getVereinAngebot = cache(() => reader.singletons.vereinAngebot.read
 export const getVereinWerkstaetten = cache(() => reader.singletons.vereinWerkstaetten.readOrThrow())
 export const getContact = cache(() => reader.singletons.contact.readOrThrow())
 export const getLinksPage = cache(() => reader.singletons.links.readOrThrow())
+export const getTeamPage = cache(() => reader.singletons.teamPage.readOrThrow())

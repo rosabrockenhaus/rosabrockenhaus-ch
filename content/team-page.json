@@ -1,0 +1,80 @@
+{
+  "intro": "",
+  "sections": [
+    {
+      "title": "Website & Werkzeuge",
+      "links": [
+        {
+          "title": "Website ansehen",
+          "description": "rosabrockenhaus.ch, so wie Besucherinnen und Besucher sie sehen.",
+          "icon": "globe",
+          "target": { "discriminant": "page", "value": "/" }
+        },
+        {
+          "title": "QR-Code erstellen",
+          "description": "Visitenkarten (10 pro A4) oder Plakat A4 mit QR-Code, zum Drucken oder als PDF zum Mailen. Z.B. für Google-Bewertungen nach einem Auftrag.",
+          "icon": "qr",
+          "target": { "discriminant": "page", "value": "/qr" }
+        },
+        {
+          "title": "Links-Seite",
+          "description": "Für die Bio auf Instagram und Facebook: rosabrockenhaus.ch/links. Buttons ändern in Keystatic → Allgemein → «Links-Seite: Buttons».",
+          "icon": "link",
+          "target": { "discriminant": "page", "value": "/links" }
+        }
+      ]
+    },
+    {
+      "title": "Google & Statistik",
+      "links": [
+        {
+          "title": "Google Unternehmensprofil",
+          "description": "Eintrag in Google Maps und Suche: Öffnungszeiten, Fotos, Dienstleistungen, auf Bewertungen antworten.",
+          "icon": "map",
+          "target": { "discriminant": "url", "value": "https://business.google.com" }
+        },
+        {
+          "title": "Google Search Console",
+          "description": "Wie die Website in Google gefunden wird: Suchbegriffe, Klicks, Fehler. Seiten zur Aufnahme einreichen.",
+          "icon": "search",
+          "target": { "discriminant": "url", "value": "https://search.google.com/search-console" }
+        },
+        {
+          "title": "Besucherstatistik (Vercel)",
+          "description": "Projekt öffnen → «Analytics»: Besucher pro Tag, meistbesuchte Seiten, woher die Besucher kommen.",
+          "icon": "chart",
+          "target": { "discriminant": "url", "value": "https://vercel.com/dashboard" }
+        },
+        {
+          "title": "Bewertungslink",
+          "description": "Diesen Link nach einem Auftrag per SMS oder E-Mail schicken. Oder einen QR-Code damit erstellen.",
+          "icon": "star",
+          "target": { "discriminant": "kontakt", "value": "googleReview" }
+        }
+      ]
+    },
+    {
+      "title": "Kommunikation",
+      "links": [
+        {
+          "title": "Newsletter (Plunk)",
+          "description": "Newsletter schreiben und versenden, Abonnentinnen und Abonnenten verwalten.",
+          "icon": "mail",
+          "target": { "discriminant": "url", "value": "https://app.useplunk.com" }
+        },
+        {
+          "title": "Instagram",
+          "description": "Unser Profil. In der Bio: rosabrockenhaus.ch/links",
+          "icon": "instagram",
+          "target": { "discriminant": "kontakt", "value": "instagram" }
+        },
+        {
+          "title": "Facebook",
+          "description": "Unsere Seite. Im Profil: rosabrockenhaus.ch/links",
+          "icon": "facebook",
+          "target": { "discriminant": "kontakt", "value": "facebook" }
+        }
+      ]
+    }
+  ]
+}
