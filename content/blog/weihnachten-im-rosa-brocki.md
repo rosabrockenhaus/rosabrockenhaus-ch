@@ -10,6 +10,8 @@ kind:
 category: Brockenhaus
 readingTime: 2
 ---
+**![](IMG_8819.jpeg)**
+
 **Weihnachten im Rosa Brocki**
 
 Zum Auftakt der Weihnachtszeit finden Sie bei uns wunderschöne Weihnachtsdeko für Ihr Zuhause. Und das ist erst der Anfang.
@@ -31,3 +33,5 @@ Weihnachten ist das Fest der Fülle, und gerade deshalb tut es gut, bewusst zu w
 Wir wünschen Ihnen eine gemütliche, fröhliche und besinnliche Weihnachtszeit. Schauen Sie vorbei, stöbern Sie in Ruhe und lassen Sie sich überraschen.
 
 Ihr Rosa Brockenhaus-Team
+
+**![](IMG_8811.jpeg)**
