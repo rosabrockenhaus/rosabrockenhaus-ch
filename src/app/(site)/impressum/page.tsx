@@ -33,6 +33,14 @@ export default async function ImpressumPage() {
         E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
       </p>
 
+      {(contact.uid || contact.vatNumber) && (
+        <p>
+          {contact.uid && <>UID: {contact.uid}</>}
+          {contact.uid && contact.vatNumber && <br />}
+          {contact.vatNumber && <>MWST-Nr.: {contact.vatNumber}</>}
+        </p>
+      )}
+
       <h2>Vertretung</h2>
       <p>
         Der Verein wird durch seinen Vorstand vertreten
