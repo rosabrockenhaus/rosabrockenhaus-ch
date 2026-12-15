@@ -3,21 +3,14 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import { MapPin, Phone, Mail, Clock, Check, Loader2, Star } from 'lucide-react'
 import { InstagramIcon, FacebookIcon } from '@/components/ui/SocialIcons'
 import type { Contact, ShopHours } from '@/lib/content'
+import { contactSchema, type ContactFormData } from '@/lib/forms'
+import { sendContactMessage } from '@/lib/formActions'
+import { startFillTimer } from '@/lib/fillTimer'
 import { telHref } from '@/lib/utils'
-
-const contactSchema = z.object({
-  name: z.string().min(2, 'Name erforderlich'),
-  email: z.string().email('Gültige E-Mail erforderlich'),
-  phone: z.string().optional(),
-  subject: z.string().min(3, 'Betreff erforderlich'),
-  message: z.string().min(10, 'Nachricht zu kurz (min. 10 Zeichen)'),
-})
-type ContactForm = z.infer<typeof contactSchema>
 
 export default function KontaktPageClient({
   contact,
@@ -27,29 +20,28 @@ export default function KontaktPageClient({
   shopHours: ShopHours
 }) {
   const [submitted, setSubmitted] = useState(false)
+  const [sendError, setSendError] = useState<string | null>(null)
+  const [fillTime] = useState(startFillTimer)
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-  } = useForm<ContactForm>({ resolver: zodResolver(contactSchema) })
+  } = useForm<ContactFormData>({ resolver: zodResolver(contactSchema) })
 
-  const onSubmit = (data: ContactForm) => {
-    const subject = `${data.subject}`
-    const bodyLines = [
-      `Name: ${data.name}`,
-      `E-Mail: ${data.email}`,
-      data.phone ? `Telefon: ${data.phone}` : null,
-      '',
-      data.message,
-    ].filter((line): line is string => line !== null)
-
-    const mailtoUrl = `mailto:${contact.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(bodyLines.join('\n'))}`
-
-    window.location.assign(mailtoUrl)
+  // Sent by the server (Server Action → Plunk). On failure the form keeps its content and offers
+  // the e-mail address, so the message is never lost silently.
+  const onSubmit = async (data: ContactFormData) => {
+    setSendError(null)
+    const result = await sendContactMessage(data, fillTime()).catch(() => ({
+      ok: false as const,
+      error: 'Die Verbindung ist fehlgeschlagen.',
+    }))
+    if (!result.ok) {
+      setSendError(result.error)
+      return
+    }
     setSubmitted(true)
     reset()
   }
@@ -80,10 +72,9 @@ export default function KontaktPageClient({
                   <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Check size={26} className="text-green-600" />
                   </div>
-                  <h3 className="text-gray-900 mb-2">E-Mail-Programm geöffnet</h3>
+                  <h3 className="text-gray-900 mb-2">Vielen Dank für Ihre Nachricht</h3>
                   <p className="text-gray-600 text-sm mb-5">
-                    Ihre Nachricht wurde in Ihrem E-Mail-Programm vorbereitet. Bitte senden Sie sie
-                    von dort aus ab, damit wir sie erhalten.
+                    Ihre Nachricht ist bei uns angekommen. Wir melden uns so bald wie möglich bei Ihnen.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
@@ -93,7 +84,16 @@ export default function KontaktPageClient({
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-5">
+                  {/* Honeypot for bots: hidden from people and screen readers */}
+                  <input
+                    {...register('website')}
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="absolute -left-[9999px] h-px w-px opacity-0"
+                  />
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1.5">
@@ -165,6 +165,16 @@ export default function KontaktPageClient({
                       <p className="mt-1 text-xs text-red-500">{errors.message.message}</p>
                     )}
                   </div>
+
+                  {sendError && (
+                    <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                      {sendError} Bitte versuchen Sie es noch einmal oder schreiben Sie uns direkt an{' '}
+                      <a href={`mailto:${contact.email}`} className="font-medium underline underline-offset-2">
+                        {contact.email}
+                      </a>
+                      .
+                    </div>
+                  )}
 
                   <Button
                     type="submit"
