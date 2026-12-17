@@ -4,63 +4,49 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
-import { Check, Mail } from 'lucide-react'
+import { Check, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { fadeUpVariant, staggerContainer, viewportOnce, noAnimation } from '@/lib/animations'
-
-const quoteSchema = z.object({
-  name: z.string().min(2, 'Bitte geben Sie Ihren Namen ein'),
-  email: z.string().email('Bitte geben Sie eine gültige E-Mail-Adresse ein'),
-  phone: z.string().optional(),
-  service: z.string().min(1, 'Bitte wählen Sie einen Service'),
-  date: z.string().optional(),
-  message: z.string().min(10, 'Bitte beschreiben Sie Ihr Anliegen (min. 10 Zeichen)'),
-})
-type QuoteFormData = z.infer<typeof quoteSchema>
+import { quoteSchema, type QuoteFormData } from '@/lib/forms'
+import { sendQuoteRequest } from '@/lib/formActions'
+import { startFillTimer } from '@/lib/fillTimer'
 
 const inputClass =
   'w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rosa-400 focus:border-transparent'
 
 type Props = {
   services: readonly { id: string; title: string }[]
-  /** Address the request is sent to (Keystatic contact e-mail) */
+  /** Contact e-mail (Keystatic), offered when sending fails */
   email: string
   /** Pre-selected service, on a service's own page */
   defaultService?: string
 }
 
-// The site has no backend: like the contact form, the request opens the visitor's e-mail program
-// with everything filled in, addressed to the shop. Nothing is lost silently.
+// Sent by the server (Server Action → Plunk), to the Keystatic contact e-mail. On failure the
+// form keeps its content and offers the e-mail address, so nothing is lost silently.
 export default function QuoteForm({ services, email, defaultService = '' }: Props) {
   const prefersReducedMotion = useReducedMotion()
   const [submitted, setSubmitted] = useState(false)
+  const [sendError, setSendError] = useState<string | null>(null)
+  const [fillTime] = useState(startFillTimer)
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
   } = useForm<QuoteFormData>({ resolver: zodResolver(quoteSchema), defaultValues: { service: defaultService } })
 
-  const onSubmit = (data: QuoteFormData) => {
-    const serviceTitle = services.find((s) => s.id === data.service)?.title ?? data.service
-    const date = data.date
-      ? new Intl.DateTimeFormat('de-CH', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${data.date}T00:00:00Z`))
-      : null
-    const body = [
-      `Service: ${serviceTitle}`,
-      date ? `Gewünschtes Datum: ${date}` : null,
-      `Name: ${data.name}`,
-      `E-Mail: ${data.email}`,
-      data.phone ? `Telefon: ${data.phone}` : null,
-      '',
-      data.message,
-    ].filter((line): line is string => line !== null)
-
-    window.location.assign(
-      `mailto:${email}?subject=${encodeURIComponent(`Offertanfrage: ${serviceTitle}`)}&body=${encodeURIComponent(body.join('\n'))}`
-    )
+  const onSubmit = async (data: QuoteFormData) => {
+    setSendError(null)
+    const result = await sendQuoteRequest(data, fillTime()).catch(() => ({
+      ok: false as const,
+      error: 'Die Verbindung ist fehlgeschlagen.',
+    }))
+    if (!result.ok) {
+      setSendError(result.error)
+      return
+    }
     setSubmitted(true)
     reset({ service: defaultService })
   }
@@ -91,13 +77,11 @@ export default function QuoteForm({ services, email, defaultService = '' }: Prop
               className="bg-white border border-rosa-100 rounded-2xl p-8 text-center"
             >
               <div className="w-12 h-12 bg-rosa-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Mail size={22} className="text-rosa-600" />
+                <Check size={22} className="text-rosa-600" />
               </div>
-              <h3 className="text-gray-900 mb-2">Fast geschafft!</h3>
+              <h3 className="text-gray-900 mb-2">Vielen Dank für Ihre Anfrage</h3>
               <p className="text-gray-600 text-sm">
-                Ihr E-Mail-Programm hat sich mit Ihrer Anfrage geöffnet. Bitte senden Sie die E-Mail dort ab.
-                Hat sich nichts geöffnet? Schreiben Sie uns direkt an{' '}
-                <a href={`mailto:${email}`} className="text-rosa-600 underline underline-offset-2">{email}</a>.
+                Ihre Anfrage ist bei uns angekommen. Wir melden uns innerhalb von 24 Stunden bei Ihnen.
               </p>
               <button
                 onClick={() => setSubmitted(false)}
@@ -113,8 +97,17 @@ export default function QuoteForm({ services, email, defaultService = '' }: Prop
               whileInView="visible"
               viewport={viewportOnce}
               onSubmit={handleSubmit(onSubmit)}
-              className="bg-white border border-rosa-100 rounded-2xl p-8 space-y-5"
+              className="relative bg-white border border-rosa-100 rounded-2xl p-8 space-y-5"
             >
+              {/* Honeypot for bots: hidden from people and screen readers */}
+              <input
+                {...register('website')}
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-px w-px opacity-0"
+              />
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label htmlFor="quote-name" className="block text-sm font-medium text-gray-700 mb-1.5">Name *</label>
@@ -162,17 +155,30 @@ export default function QuoteForm({ services, email, defaultService = '' }: Prop
                 {errors.message && <p className="mt-1 text-xs text-red-500">{errors.message.message}</p>}
               </div>
 
+              {sendError && (
+                <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                  {sendError} Bitte versuchen Sie es noch einmal oder schreiben Sie uns direkt an{' '}
+                  <a href={`mailto:${email}`} className="font-medium underline underline-offset-2">{email}</a>.
+                </div>
+              )}
+
               <Button
                 type="submit"
-                className="w-full bg-rosa-600 hover:bg-rosa-800 text-white rounded-full py-6 font-medium"
+                disabled={isSubmitting}
+                className="w-full bg-rosa-600 hover:bg-rosa-800 text-white rounded-full py-6 font-medium disabled:opacity-60"
               >
-                <Check size={16} className="mr-2" />
-                Offerte anfordern
+                {isSubmitting ? (
+                  <span className="flex items-center gap-2">
+                    <Loader2 size={16} className="animate-spin" />
+                    Wird gesendet...
+                  </span>
+                ) : (
+                  <>
+                    <Check size={16} className="mr-2" />
+                    Offerte anfordern
+                  </>
+                )}
               </Button>
-
-              <p className="text-xs text-center text-gray-400">
-                Öffnet Ihr E-Mail-Programm mit der fertigen Anfrage an {email}.
-              </p>
             </motion.form>
           )}
         </div>

@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 }
 
 // Based on the Swiss data protection act (nDSG). Describes what the site actually does: Vercel
-// hosting + cookieless Web Analytics, a Google Maps embed on /kontakt, mailto-only contact form,
+// hosting + cookieless Web Analytics, a Google Maps embed on /kontakt, forms sent via Plunk,
 // self-hosted fonts, links (no embeds) to social media, sessionStorage for the banner, and the
-// Plunk newsletter (not connected to the site). Update this page when one of these changes.
+// Plunk newsletter. Update this page when one of these changes.
 export default async function DatenschutzPage() {
   const contact = await getContact()
 
@@ -72,9 +72,10 @@ export default async function DatenschutzPage() {
       <h2>Kontakt und Offertanfragen</h2>
       <p>
         Wenn Sie uns per E-Mail oder Telefon kontaktieren, bearbeiten wir Ihre Angaben, um Ihre Anfrage zu
-        beantworten und eine Offerte zu erstellen. Das Anfrageformular auf unserer Website speichert und
-        versendet nichts: Es öffnet Ihr eigenes E-Mail-Programm mit einer vorbereiteten Nachricht, die Sie
-        selbst an uns senden.
+        beantworten und eine Offerte zu erstellen. Das gilt auch für das Kontakt- und das Offertformular auf
+        unserer Website: Ihre Angaben (Name, E-Mail, Telefon, Nachricht) werden nicht auf der Website
+        gespeichert, sondern als E-Mail an uns weitergeleitet. Für den Versand nutzen wir, wie für den
+        Newsletter, den Dienst <strong>Plunk</strong>, der die Nachricht in unserem Auftrag übermittelt.
       </p>
       <p>
         Wir bewahren diese Daten auf, solange es für die Anfrage oder den Auftrag nötig ist und gesetzliche
